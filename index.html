@@ -140,6 +140,8 @@ border: 1px solid #39E7B3;
 .F4 { background-color: #155e75; color: white; }
 .F5 { background-color: #5b21b6; color: white; }
 .fx-block { border: 1px solid #374151; border-radius: 12px; margin-bottom: 12px; overflow: hidden; background-color: #111827; }
+.fx-missed { opacity: 0.4; }
+.fx-selected { outline: 3px solid #39E7B3; outline-offset: 1px; }
 .fx-block .exercise-item-container { padding: 12px 16px; }
 .fx-block-head { display: flex; justify-content: space-between; padding: 8px 16px; background-color: #1f2937; color: #39E7B3; font-weight: 700; font-size: 0.8rem; }
 </style>
@@ -395,9 +397,14 @@ Hoy/Mes
 </section>
 
 <section class="mb-16">
-<h2 class="text-3xl font-bold text-center primary-color mb-8">Calendario de 4 Semanas</h2>
-<p class="text-lg text-gray-400 text-center max-w-3xl mx-auto mb-6">Descanso: <strong>martes y domingo</strong>. Toca un día para abrir su rutina.</p>
+<h2 class="text-3xl font-bold text-center primary-color mb-8">Calendario e Historial</h2>
+<p class="text-lg text-gray-400 text-center max-w-3xl mx-auto mb-6">Descanso: <strong>martes y domingo</strong>. Toca un día para abrir su rutina y registrar en esa fecha.</p>
 <div class="bg-card rounded-lg shadow-xl p-6 md:p-8">
+<div class="flex items-center justify-between gap-1 mb-4">
+<button type="button" id="fx-prev" class="px-3 py-2 bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-200 border border-gray-700 rounded-lg transition">← Antes</button>
+<button type="button" id="fx-range" title="Volver a la semana actual" class="text-sm font-semibold text-emerald-300 px-2 py-2"></button>
+<button type="button" id="fx-next" class="px-3 py-2 bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-200 border border-gray-700 rounded-lg transition">Después →</button>
+</div>
 <div class="calendar-grid text-sm md:text-base mb-4">
 <div class="day-header">Lun</div><div class="day-header">Mar</div><div class="day-header">Mié</div><div class="day-header">Jue</div><div class="day-header">Vie</div><div class="day-header">Sáb</div><div class="day-header">Dom</div>
 </div>
@@ -411,7 +418,17 @@ Hoy/Mes
 
 <section class="mb-12">
 <h2 class="text-3xl font-bold text-center primary-color mb-4">Tu Plan Diario Detallado (Rutinas y Registro)</h2>
-<p class="text-sm text-gray-400 text-center mb-8">Las casillas se reinician cada lunes. Tus últimos kg y reps se conservan.</p>
+<p class="text-sm text-gray-400 text-center mb-6">Al guardar kg o reps, el ejercicio se marca como hecho. Las casillas se reinician cada lunes y todo queda en tu historial.</p>
+<div class="mb-6 bg-gray-900/80 border border-gray-800 p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 max-w-2xl mx-auto">
+<div>
+<label for="fx-date" class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider">Registrando en</label>
+<p id="fx-date-text" class="text-sm font-semibold text-white" aria-live="polite"></p>
+</div>
+<div class="flex items-center space-x-2">
+<input type="date" id="fx-date" class="bg-gray-800 border border-gray-700 text-emerald-300 text-sm rounded-lg px-3 py-2 font-mono focus:outline-none focus:border-emerald-400">
+<button type="button" id="fx-date-today" class="px-3 py-2 bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-300 border border-gray-700 rounded-lg transition">Hoy</button>
+</div>
+</div>
 <div id="fx-accordion" class="space-y-4"></div>
 </section>
 </div>
@@ -1468,6 +1485,11 @@ if (tabCargas) tabCargas.className = `report-tab-btn flex-1 min-w-[140px] px-3 p
 if (tabDias) tabDias.className = `report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg transition ${type === 'dias' ? activeClass : inactiveClass}`;
 if (tabVolumen) tabVolumen.className = `report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg transition ${type === 'volumen' ? activeClass : inactiveClass}`;
 
+if (isFuerzaActive()) {
+generateFuerzaReport(type);
+return;
+}
+
 const historyRecords = await fetchHistoryRecords();
 
 if (type === 'cargas') {
@@ -1682,16 +1704,27 @@ F5: { dia: 'Sábado', dow: 5, title: 'Bíceps, tríceps y abdomen', min: 115, eq
 ['Estiramiento', [['Estiramiento de Tríceps', '2 series x 1 min'], ['Estiramiento Abdominal', '2 series x 1 min'], ['Estiramiento con Toalla', '2 series x 1 min']]]] }
 };
 
-// Registro propio, separado del de Hipertrofia: logs = últimos kg/reps, sessions = casillas por fecha
-let fuerzaState = { logs: {}, sessions: {} };
+// Registro propio, separado del de Hipertrofia:
+// logs = últimos kg/reps, sessions = ejercicios hechos por fecha, history = kg/reps por fecha
+let fuerzaState = { logs: {}, sessions: {}, history: {} };
+let fxPicked = null; // fecha elegida para registrar; null = hoy
+let fxOffset = 0; // semanas que se desplazó el calendario
 const fxToday = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Mexico_City' });
 const fxAdd = (ymd, n) => { const d = new Date(ymd + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const fxMonday = (ymd) => fxAdd(ymd, -((new Date(ymd + 'T12:00:00Z').getUTCDay() + 6) % 7));
-const fxWeek = () => { const m = fxMonday(fxToday()); return Array.from({ length: 7 }, (_, i) => fxAdd(m, i)); };
+const fxDate = () => fxPicked || fxToday();
+const fxFmt = (ymd, o) => new Date(ymd + 'T12:00:00Z').toLocaleDateString('es-MX', { timeZone: 'UTC', ...(o || { day: 'numeric', month: 'short' }) });
+const fxLoad = (h) => [h.weight ? `${h.weight} kg` : '', h.reps ? `${h.reps} reps` : ''].filter(Boolean).join(' x ');
+const fxEntries = (id) => Object.keys(fuerzaState.history).sort().filter(d => { const h = fuerzaState.history[d][id]; return h && (h.weight || h.reps); }).map(d => ({ date: d, ...fuerzaState.history[d][id] }));
+const fxRoutines = (d) => [...new Set((fuerzaState.sessions[d] || []).map(id => id.split('-')[0]))].sort();
+const fxTrained = () => Object.keys(fuerzaState.sessions).filter(d => fuerzaState.sessions[d].length).sort();
+const fxExercises = (key) => fuerzaData[key].bloques.flatMap(b => b[1]);
+const isFuerzaActive = () => !document.getElementById('view-fuerza').hidden;
+const fxWeek = () => { const m = fxMonday(fxDate()); return Array.from({ length: 7 }, (_, i) => fxAdd(m, i)); };
 const fxIsDone = (id) => fxWeek().some(d => (fuerzaState.sessions[d] || []).includes(id));
 
 function setFuerzaState(data) {
-fuerzaState = { logs: (data && data.logs) || {}, sessions: (data && data.sessions) || {} };
+fuerzaState = { logs: (data && data.logs) || {}, sessions: (data && data.sessions) || {}, history: (data && data.history) || {} };
 updateFuerzaUI();
 }
 
@@ -1707,46 +1740,69 @@ showToast("⚠️ Modo lectura: Inicia sesión o activa el perfil para editar");
 updateFuerzaUI();
 return;
 }
-const today = fxToday();
-const changed = {};
-if (isCompleted && !fxIsDone(id)) {
-changed[today] = [...(fuerzaState.sessions[today] || []), id];
-} else if (!isCompleted) {
-fxWeek().forEach(d => {
-const list = fuerzaState.sessions[d] || [];
-if (list.includes(id)) changed[d] = list.filter(x => x !== id);
+const log = { weight: document.getElementById(`fx-weight-${id}`)?.value || '', reps: document.getElementById(`fx-reps-${id}`)?.value || '' };
+const week = fxWeek().filter(d => (fuerzaState.sessions[d] || []).includes(id));
+const sessions = {}, history = {};
+let when = fxDate();
+if (isCompleted) {
+if (week.length) when = week[0]; // ya estaba hecho esta semana: se corrige ese mismo registro
+else sessions[when] = [...(fuerzaState.sessions[when] || []), id];
+if (log.weight || log.reps || fuerzaState.history[when]?.[id]) history[when] = { [id]: log };
+} else {
+week.forEach(d => {
+sessions[d] = fuerzaState.sessions[d].filter(x => x !== id);
+if (fuerzaState.history[d]?.[id]) history[d] = { [id]: { weight: '', reps: '' } };
 });
 }
-Object.assign(fuerzaState.sessions, changed);
-const log = { weight: document.getElementById(`fx-weight-${id}`)?.value || '', reps: document.getElementById(`fx-reps-${id}`)?.value || '' };
-fuerzaState.logs[id] = log;
+Object.assign(fuerzaState.sessions, sessions);
+Object.keys(history).forEach(d => { fuerzaState.history[d] = { ...(fuerzaState.history[d] || {}), ...history[d] }; });
+// Los kg/reps que se muestran son siempre los del registro más reciente
+const latest = fxEntries(id).pop();
+fuerzaState.logs[id] = latest ? { weight: latest.weight, reps: latest.reps } : log;
 try { localStorage.setItem(`mam_fuerza_data_${userId}`, JSON.stringify(fuerzaState)); } catch (e) {}
+const saved = { logs: { [id]: fuerzaState.logs[id] } };
+if (Object.keys(sessions).length) saved.sessions = sessions;
+if (Object.keys(history).length) saved.history = history;
 updateFuerzaUI();
 
 if (db && userId) {
 try {
-await setDoc(doc(db, `artifacts/${appId}/users/${userId}/exercise_data`, 'current'), { fuerza: { logs: { [id]: log }, ...(Object.keys(changed).length ? { sessions: changed } : {}) } }, { merge: true });
+await setDoc(doc(db, `artifacts/${appId}/users/${userId}/exercise_data`, 'current'), { fuerza: saved }, { merge: true });
 } catch (e) {
 showToast("⚠️ Guardado solo en este dispositivo");
 return;
 }
 }
-showToast("💾 Datos guardados correctamente");
+showToast(isCompleted ? `💾 Guardado: ${fxFmt(when)}` : "↩️ Ejercicio desmarcado");
 }
 
 function updateFuerzaUI() {
+const dateInput = document.getElementById('fx-date');
+if (dateInput) {
+dateInput.max = fxToday();
+dateInput.value = fxDate();
+document.getElementById('fx-date-text').textContent = (fxDate() === fxToday() ? 'Hoy, ' : '') + fxFmt(fxDate(), { weekday: 'long', day: 'numeric', month: 'long' });
+}
 document.querySelectorAll('.fx-check').forEach(chk => {
 const id = chk.dataset.id;
 const done = fxIsDone(id);
 chk.checked = done;
 document.getElementById(`fx-container-${id}`)?.classList.toggle('completed', done);
-const log = fuerzaState.logs[id] || {};
+const day = fxWeek().map(d => fuerzaState.history[d]?.[id]).find(h => h && (h.weight || h.reps));
+const log = day || fuerzaState.logs[id] || {};
 ['weight', 'reps'].forEach(k => {
 const input = document.getElementById(`fx-${k}-${id}`);
 if (input && input !== document.activeElement) input.value = log[k] || '';
 });
+const hist = document.getElementById(`fx-hist-${id}`);
+if (hist) hist.textContent = fxEntries(id).slice(-3).reverse().map(h => `${fxFmt(h.date)}: ${fxLoad(h)}`).join('  ·  ');
 });
 renderFuerzaCalendar();
+}
+
+function setFuerzaDate(ymd) {
+fxPicked = (ymd && ymd < fxToday()) ? ymd : null;
+updateFuerzaUI();
 }
 
 function renderFuerzaCalendar() {
@@ -1754,17 +1810,83 @@ const grid = document.getElementById('fx-calendar');
 if (!grid) return;
 grid.innerHTML = '';
 const today = fxToday();
-const start = fxMonday(today);
+const start = fxAdd(fxMonday(today), (fxOffset - 1) * 7); // una semana previa a la actual
+document.getElementById('fx-range').textContent = `${fxFmt(start)} - ${fxFmt(fxAdd(start, 27))}`;
 for (let i = 0; i < 28; i++) {
 const date = fxAdd(start, i);
-const key = Object.keys(fuerzaData).find(k => fuerzaData[k].dow === i % 7);
-const el = document.createElement(key ? 'button' : 'div');
-el.className = `calendar-day ${key || 'R'} ${date === today ? 'is-today' : ''} ${(fuerzaState.sessions[date] || []).length ? 'attended' : ''}`;
-el.innerHTML = `<span class="day-number">${Number(date.slice(8))}</span><span class="day-label">${key || 'R'}</span>`;
-if (key) { el.type = 'button'; el.addEventListener('click', () => openFuerza(key)); }
-else el.style.cursor = 'default';
+const plan = Object.keys(fuerzaData).find(k => fuerzaData[k].dow === i % 7);
+const trained = fxRoutines(date);
+const key = trained[0] || plan;
+const missed = date < today && !trained.length && plan;
+const el = document.createElement('button');
+el.type = 'button';
+el.className = `calendar-day ${key || 'R'} ${date === today ? 'is-today' : ''} ${trained.length ? 'attended' : ''} ${missed ? 'fx-missed' : ''} ${date === fxDate() && fxPicked ? 'fx-selected' : ''}`;
+el.setAttribute('aria-label', `${fxFmt(date, { weekday: 'long', day: 'numeric', month: 'long' })}: ${trained.length ? 'entrenado ' + trained.join(', ') : plan ? 'programado ' + plan : 'descanso'}`);
+el.innerHTML = `<span class="day-number">${Number(date.slice(8))}</span><span class="day-label">${trained.join('+') || plan || 'R'}</span>`;
+el.addEventListener('click', () => {
+setFuerzaDate(date);
+if (key) openFuerza(key);
+});
 grid.appendChild(el);
 }
+}
+
+function generateFuerzaReport(type) {
+const area = document.getElementById('report-text-area');
+const desc = document.getElementById('report-description');
+if (!area) return;
+const bar = '=================================================';
+const titles = { cargas: 'CARGAS Y PROGRESO', dias: 'DÍAS ENTRENADOS', volumen: 'PLAN VS REAL POR SEMANA' };
+if (desc) desc.textContent = { cargas: 'Fuerza y Resistencia: primer registro, último registro y cambio de peso por ejercicio.', dias: 'Fuerza y Resistencia: bitácora por fecha con las cargas de cada día.', volumen: 'Fuerza y Resistencia: ejercicios hechos frente a los programados en las últimas 8 semanas.' }[type];
+const lines = [bar, ` FUERZA Y RESISTENCIA: ${titles[type]}`, bar, `Usuario: ${userId || 'MaxArechiga'}`, `Fecha: ${fxFmt(fxToday(), { day: 'numeric', month: 'long', year: 'numeric' })}`, ''];
+const days = fxTrained();
+if (!days.length) {
+lines.push('Aún no hay días registrados. Marca un ejercicio o guarda tus kg para empezar.');
+} else if (type === 'cargas') {
+Object.keys(fuerzaData).forEach(key => {
+lines.push('-------------------------------------------------', `${key} - ${fuerzaData[key].dia}: ${fuerzaData[key].title}`, '-------------------------------------------------');
+fxExercises(key).forEach(([ex, rx], i) => {
+if (/ min$/.test(rx)) return;
+const h = fxEntries(`${key}-${i}`);
+lines.push(` • ${ex} (${rx})`);
+if (!h.length) { lines.push('   Sin registro'); return; }
+const a = h[0], b = h[h.length - 1];
+if (h.length > 1) lines.push(`   Primero: ${fxLoad(a)} (${fxFmt(a.date)})`);
+lines.push(`   Último: ${fxLoad(b)} (${fxFmt(b.date)})`);
+if (h.length > 1 && a.weight && b.weight) {
+const diff = Math.round((b.weight - a.weight) * 100) / 100;
+lines.push(`   Cambio: ${diff > 0 ? '+' : ''}${diff} kg en ${h.length} registros`);
+}
+});
+lines.push('');
+});
+} else if (type === 'dias') {
+lines.push(`Total de días entrenados: ${days.length}`, '');
+days.slice().reverse().forEach(d => {
+lines.push(`${fxFmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} [${fxRoutines(d).join(', ')}]`);
+fuerzaState.sessions[d].forEach(id => {
+const [key, i] = id.split('-');
+const ex = fuerzaData[key] && fxExercises(key)[i];
+const h = fuerzaState.history[d]?.[id];
+if (ex) lines.push(` - ${ex[0]}${h && fxLoad(h) ? ': ' + fxLoad(h) : ''}`);
+});
+lines.push('');
+});
+} else {
+const total = Object.keys(fuerzaData).reduce((n, k) => n + fxExercises(k).length, 0);
+const monday = fxMonday(fxToday());
+for (let w = 0; w < 8; w++) {
+const m = fxAdd(monday, -7 * w);
+if (fxAdd(m, 6) < days[0]) break;
+const wk = Array.from({ length: 7 }, (_, i) => fxAdd(m, i));
+const done = new Set(wk.flatMap(d => fuerzaState.sessions[d] || []));
+lines.push(`Semana ${fxFmt(m)} - ${fxFmt(wk[6])}${w === 0 ? ' (en curso)' : ''}`, ` Días: ${wk.filter(d => days.includes(d)).length} de 5 | Ejercicios: ${done.size} de ${total} (${Math.round(done.size / total * 100)}%)`);
+Object.keys(fuerzaData).forEach(k => lines.push(`   ${k} ${fuerzaData[k].dia}: ${[...done].filter(id => id.startsWith(k + '-')).length} de ${fxExercises(k).length}`));
+lines.push('');
+}
+}
+lines.push(bar);
+area.value = lines.join('\n');
 }
 
 function toggleFuerza(btn, open) {
@@ -1792,7 +1914,7 @@ const timed = / min$/.test(rx);
 return `<div id="fx-container-${id}" class="exercise-item-container px-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
 <label class="flex items-center space-x-3 flex-1 cursor-pointer">
 <input type="checkbox" id="fx-check-${id}" data-id="${id}" class="fx-check w-5 h-5 flex-shrink-0 rounded border-gray-700 text-emerald-500 focus:ring-emerald-400 bg-gray-800 cursor-pointer">
-<span><span class="exercise-title block text-sm md:text-base font-semibold text-gray-200">${serie ? `A${j + 1} · ` : ''}${ex}</span><span class="block text-xs md:text-sm text-gray-400">${rx}</span></span>
+<span><span class="exercise-title block text-sm md:text-base font-semibold text-gray-200">${serie ? `A${j + 1} · ` : ''}${ex}</span><span class="block text-xs md:text-sm text-gray-400">${rx}</span><span id="fx-hist-${id}" class="block text-xs text-emerald-400"></span></span>
 </label>
 ${timed ? '' : `<div class="flex items-center space-x-2 pl-8 md:pl-0">${field(id, 'weight', 'Kg', 'kg')}${field(id, 'reps', 'Reps', 'reps')}<button type="button" data-id="${id}" aria-label="Guardar ${ex}" class="fx-save px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-xs font-bold rounded border border-emerald-500/40 transition">💾</button></div>`}
 </div>`;
@@ -1812,8 +1934,13 @@ document.getElementById('fx-legend').insertAdjacentHTML('beforeend', `<span clas
 });
 document.getElementById('fx-legend').insertAdjacentHTML('beforeend', '<span class="px-3 py-1 rounded-full R shadow-sm">R: Descanso</span>');
 container.querySelectorAll('.fx-check').forEach(c => c.addEventListener('change', () => saveFuerza(c.dataset.id, c.checked)));
-container.querySelectorAll('.fx-save').forEach(b => b.addEventListener('click', () => saveFuerza(b.dataset.id, document.getElementById(`fx-check-${b.dataset.id}`).checked)));
-renderFuerzaCalendar();
+container.querySelectorAll('.fx-save').forEach(b => b.addEventListener('click', () => saveFuerza(b.dataset.id, true)));
+document.getElementById('fx-prev').addEventListener('click', () => { fxOffset -= 4; renderFuerzaCalendar(); });
+document.getElementById('fx-next').addEventListener('click', () => { fxOffset += 4; renderFuerzaCalendar(); });
+document.getElementById('fx-range').addEventListener('click', () => { fxOffset = 0; renderFuerzaCalendar(); });
+document.getElementById('fx-date').addEventListener('change', (e) => setFuerzaDate(e.target.value));
+document.getElementById('fx-date-today').addEventListener('click', () => setFuerzaDate(null));
+updateFuerzaUI();
 }
 
 function setupPlanTabs() {
