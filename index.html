@@ -4,37 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Plan Completo de Entrenamiento MAM y Recursos (Basado en AthleanX)</title>
+<meta name="theme-color" content="#1D1F21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23E04545'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%231D1F21' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23F3F1EA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <script src="https://cdn.tailwindcss.com"></script>
+<script>
+// Paleta: piso de hule, acero y magnesia. Los colores vivos son solo de los discos (rutinas).
+tailwind.config = { theme: { extend: {
+fontFamily: { sans: ['Barlow', 'system-ui', 'sans-serif'], mono: ['Barlow', 'system-ui', 'sans-serif'] },
+colors: {
+gray: { 200: '#E4E5E3', 300: '#CDD1D2', 400: '#A9AFB3', 600: '#545A5F', 700: '#43484C', 800: '#303437', 900: '#26292B', 950: '#1D1F21' },
+emerald: { 300: '#F3F1EA', 400: '#F3F1EA', 500: '#F3F1EA', 600: '#D9D6CB', 950: '#26292B' }
+} } } };
+</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-body {
-font-family: 'Inter', sans-serif;
-background-color: #1f2937; /* Dark Gray */
-color: #e5e7eb; /* Light text default */
-}
-.primary-color { color: #39E7B3; } /* Bright Lime / Mint */
-.bg-card { background-color: #111827; } /* gray-900 */
-.bg-card-alt { background-color: #1f2937; } /* gray-800 */
+body { font-family: 'Barlow', system-ui, sans-serif; background-color: #1D1F21; color: #E4E5E3; color-scheme: dark; font-variant-numeric: tabular-nums; }
+.bg-card { background-color: #26292B; }
+h1, h2, h3, .cond { font-family: 'Barlow Condensed', 'Barlow', sans-serif; }
+:focus-visible { outline: 2px solid #F3F1EA; outline-offset: 2px; }
+.ico { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.22em; flex-shrink: 0; }
 
-/* --- ACCORDION STYLES --- */
-.accordion-button { background-color: #1f2937; }
-.accordion-button.active-day[aria-expanded="true"] {
-background-color: #7c3aed; /* violet-600 */
-color: white; 
-box-shadow: 0 4px 10px rgba(124, 58, 237, 0.4);
-}
-.accordion-button.rest-day[aria-expanded="true"] { 
-background-color: #4b5563; /* gray-600 */ 
-box-shadow: 0 4px 10px rgba(75, 85, 99, 0.4);
-}
+/* Discos olímpicos: cada rutina tiene el suyo */
+.P1, .P2, .F2 { --k: #3F7FEA; --on: #FFFFFF; }
+.H1, .H2, .F3 { --k: #F2C230; --on: #1D1F21; }
+.E1, .E2, .F1 { --k: #E04545; --on: #FFFFFF; }
+.F4 { --k: #3BA55D; --on: #FFFFFF; }
+.F5 { --k: #F3F1EA; --on: #1D1F21; }
+.R { --k: #7A8186; --on: #FFFFFF; }
+.disc { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; flex-shrink: 0; border-radius: 50%; background-color: var(--k); color: var(--on); box-shadow: inset 0 0 0 3px rgba(0,0,0,0.16), inset 0 0 0 5px var(--k), inset 0 0 0 6px rgba(0,0,0,0.16); font: 700 1.05rem/1 'Barlow Condensed', sans-serif; }
+.disc-s { width: 1.9rem; height: 1.9rem; font-size: 0.85rem; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.16); }
+.key { display: inline-flex; align-items: center; gap: 0.5rem; color: #CDD1D2; }
+
+/* Texto y botones */
+.section-title { font-size: 2rem; line-height: 1.1; font-weight: 700; color: #F3F1EA; margin-bottom: 1rem; }
+.section-note { color: #A9AFB3; max-width: 78ch; margin-bottom: 1.5rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.85rem; border-radius: 6px; background-color: #303437; color: #F3F1EA; font-size: 0.875rem; font-weight: 600; transition: background-color 0.15s; }
+.btn:hover { background-color: #43484C; }
+.btn-primary { background-color: #F3F1EA; color: #1D1F21; }
+.btn-primary:hover { background-color: #D9D6CB; }
+
+/* Encabezado con la barra que se carga */
+.hero { display: grid; gap: 1.25rem; align-items: center; padding: 1.75rem 0 1.75rem 1.75rem; margin-bottom: 3rem; border-radius: 10px; background-color: #26292B; overflow: hidden; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 3.75rem); line-height: 0.98; font-weight: 700; color: #F3F1EA; text-wrap: balance; }
+.hero p { color: #A9AFB3; font-size: 1.05rem; margin-top: 0.6rem; max-width: 42ch; padding-right: 1.25rem; }
+.barbell svg { display: block; width: 100%; max-width: 30rem; margin-left: auto; }
+.barbell figcaption { text-align: right; padding: 0.5rem 1.75rem 0 0; color: #CDD1D2; font-size: 0.95rem; }
+@media (min-width: 768px) { .hero { grid-template-columns: 1.05fr 1fr; } }
+
+/* Cifras del plan */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid #43484C; }
+.stats > div { padding: 1rem 0.75rem 1.1rem 1.25rem; border-left: 1px solid #43484C; }
+.stats > div:first-child { border-left: 0; padding-left: 0; }
+.stats dd { font: 700 clamp(2.4rem, 8vw, 3.5rem)/1 'Barlow Condensed', sans-serif; color: #F3F1EA; }
+.stats dt { color: #A9AFB3; font-size: 0.95rem; line-height: 1.25; margin-top: 0.25rem; }
+.stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+
+/* Videos de apoyo */
+.videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background-color: #43484C; border-radius: 10px; overflow: hidden; }
+@media (min-width: 768px) { .videos { grid-template-columns: repeat(3, 1fr); } }
+.videos a { display: flex; align-items: center; gap: 0.85rem; min-height: 5rem; padding: 0.9rem 1rem; background-color: #26292B; font: 700 1.45rem/1 'Barlow Condensed', sans-serif; color: #F3F1EA; transition: background-color 0.15s; }
+.videos a:hover { background-color: #303437; }
+.videos .ico { width: 1.05rem; height: 1.05rem; vertical-align: 0; fill: currentColor; }
+
+/* --- ACORDEÓN --- */
+.accordion-button { background-color: #26292B; color: #F3F1EA; }
+.accordion-button:hover, .accordion-button[aria-expanded="true"] { background-color: #303437; }
 .accordion-button[aria-expanded="true"] .accordion-arrow { transform: rotate(180deg); }
-.accordion-arrow { transition: transform 0.2s ease-in-out; }
-.accordion-button.R { background-color: #374151; }
+.accordion-arrow { transition: transform 0.2s ease-in-out; color: #A9AFB3; font-size: 1.25rem; }
+.day-option-btn { background-color: #303437; color: #F3F1EA; }
+
+/* Casillas */
+input.exercise-check, input.fx-check { appearance: none; -webkit-appearance: none; width: 1.6rem; height: 1.6rem; flex-shrink: 0; border: 2px solid #7A8186; border-radius: 5px; background: transparent center / 80% no-repeat; cursor: pointer; }
+input.exercise-check:checked, input.fx-check:checked { border-color: #3BA55D; background-color: #3BA55D; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+#report-text-area { font-family: ui-monospace, Menlo, Consolas, monospace; color: #E4E5E3; }
 
 /* --- EXERCISE ITEM STYLES --- */
 .exercise-item-container {
-border-bottom: 1px solid #374151;
+border-bottom: 1px solid #3A3F42;
 padding: 12px 0;
 transition: background-color 0.2s;
 }
@@ -43,7 +92,7 @@ border-bottom: none;
 }
 .exercise-item-container.completed .exercise-title {
 text-decoration: line-through;
-color: #9ca3af;
+color: #8D9498;
 }
 
 .calendar-grid {
@@ -58,94 +107,54 @@ flex-direction: column;
 align-items: center;
 justify-content: center; 
 padding: 8px 4px; 
-border-radius: 8px;
+border-radius: 6px;
 text-align: center;
-font-weight: 600;
-box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+background-color: #303437;
+background-color: color-mix(in srgb, var(--k) 17%, #26292B);
+color: #E4E5E3;
 transition: transform 0.1s, box-shadow 0.1s;
 position: relative;
 cursor: pointer;
 }
-.calendar-day:hover {
-transform: translateY(-2px);
-box-shadow: 0 4px 8px rgba(0,0,0,0.5);
-}
-.day-number { font-size: 1.1rem; margin-bottom: 2px; }
-.day-label { font-size: 0.75rem; line-height: 1.1; font-weight: 700; }
-
-/* Routine day color badges */
-.E1, .E2 { background-color: #166534; color: white; } 
-.H1, .H2 { background-color: #059669; color: white; } 
-.P1, .P2 { background-color: #0d9488; color: white; } 
-.R { background-color: #4b5563; color: white; } 
+.calendar-day.R { background-color: transparent; box-shadow: inset 0 0 0 1px #3A3F42; color: #8D9498; }
+.day-number { font: 700 1.5rem/1 'Barlow Condensed', sans-serif; margin-bottom: 5px; }
+.day-label { font-size: 0.75rem; line-height: 1; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.day-label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background-color: var(--k); }
 
 .day-header {
-color: #39E7B3;
-font-weight: 700;
+color: #A9AFB3;
+font-size: 0.875rem;
+font-weight: 600;
 padding: 8px 2px;
 text-align: center;
 }
 
 /* --- CALENDAR ATTENDANCE & TODAY HIGHLIGHT --- */
-.calendar-day.is-today {
-background-color: #0891b2 !important;
-color: #ffffff !important;
-border: 2px solid #a5f3fc !important;
-box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
-}
-.calendar-day.is-today::before {
-content: 'HOY';
-position: absolute;
-top: 2px;
-left: 4px;
-font-size: 0.55rem;
-font-weight: 800;
-color: #ffffff;
-background: rgba(0, 0, 0, 0.4);
-padding: 1px 4px;
-border-radius: 4px;
-letter-spacing: 0.05em;
-}
-.calendar-day.attended::after {
-content: '✓';
-position: absolute;
-bottom: 2px;
-right: 4px;
-font-size: 0.85rem;
-color: #39E7B3;
-font-weight: 900;
-background: rgba(17, 24, 39, 0.85);
-border-radius: 9999px;
-width: 18px;
-height: 18px;
-display: flex;
-align-items: center;
-justify-content: center;
-border: 1px solid #39E7B3;
-}
+#fx-calendar .attended { background-color: var(--k); color: var(--on); box-shadow: none; }
+#fx-calendar .attended .day-label::before { background-color: var(--on); }
+.calendar-day.is-today { box-shadow: inset 0 0 0 2px #F3F1EA; }
+#fx-calendar .F5.attended.is-today { box-shadow: inset 0 0 0 2px #F3F1EA, inset 0 0 0 4px #1D1F21; }
+.calendar-day.is-today::before { content: 'Hoy'; position: absolute; top: 6px; left: 0; right: 0; font-size: 0.68rem; line-height: 1; font-weight: 600; }
+.calendar-day.is-today { padding-top: 18px; }
+.calendar-day.attended::after { content: ''; position: absolute; bottom: 5px; right: 5px; width: 13px; height: 13px; background-color: currentColor; -webkit-mask: var(--check) center / contain no-repeat; mask: var(--check) center / contain no-repeat; --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
 
 /* --- PESTAÑAS DE PLANES --- */
 .view[hidden] { display: none; }
-.tab-bar { display: flex; gap: 4px; padding: 5px; background-color: rgba(17, 24, 39, 0.72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid #1f2937; border-radius: 999px; max-width: 640px; margin: 0 auto 1.5rem; position: sticky; top: 8px; z-index: 40; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
-.tab-btn { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; border-radius: 999px; padding: 0.7rem 0.6rem; font-weight: 800; font-size: 0.85rem; line-height: 1.15; letter-spacing: 0.02em; color: #d1d5db; transition: background-color 0.2s, color 0.2s; }
+.tab-bar { display: flex; gap: 4px; padding: 5px; background-color: rgba(48, 52, 55, 0.78); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-radius: 999px; max-width: 640px; margin: 0 auto 1.5rem; position: sticky; top: 8px; z-index: 40; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+.tab-btn { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; border-radius: 999px; padding: 0.7rem 0.6rem; font: 700 1.1rem/1.1 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; color: #CDD1D2; transition: background-color 0.2s, color 0.2s; }
 .tab-btn:hover { color: #ffffff; }
-.tab-btn.active { color: #111827; }
-.tab-pill { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 7px); border-radius: 999px; background-color: #39E7B3; }
+.tab-btn.active { color: #1D1F21; }
+.tab-pill { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 7px); border-radius: 999px; background-color: #F3F1EA; }
 .tab-bar[data-active="tab-fuerza"] .tab-pill { transform: translateX(calc(100% + 4px)); }
 .tab-btn:focus-visible { outline: 2px solid #a5f3fc; outline-offset: 2px; }
-@media (max-width: 480px) { .tab-btn { font-size: 0.72rem; padding: 0.65rem 0.4rem; } }
+@media (max-width: 480px) { .tab-btn { font-size: 1rem; padding: 0.7rem 0.4rem; } }
 
 /* --- FUERZA Y RESISTENCIA --- */
-.F1 { background-color: #166534; color: white; }
-.F2 { background-color: #047857; color: white; }
-.F3 { background-color: #0f766e; color: white; }
-.F4 { background-color: #155e75; color: white; }
-.F5 { background-color: #5b21b6; color: white; }
-.fx-block { border: 1px solid #374151; border-radius: 12px; margin-bottom: 12px; overflow: hidden; background-color: #111827; }
+.fx-block { border: 1px solid #3A3F42; border-radius: 8px; margin-bottom: 12px; overflow: hidden; background-color: #26292B; }
 .fx-missed { opacity: 0.4; }
-.fx-selected { outline: 3px solid #39E7B3; outline-offset: 1px; }
+.fx-selected { outline: 3px solid #F3F1EA; outline-offset: 1px; }
 .fx-block .exercise-item-container { padding: 12px 16px; }
-.fx-block-head { display: flex; justify-content: space-between; padding: 8px 16px; background-color: #1f2937; color: #39E7B3; font-weight: 700; font-size: 0.8rem; }
+.fx-block-head { display: flex; justify-content: space-between; padding: 8px 16px; background-color: #303437; color: #F3F1EA; font-weight: 600; font-size: 0.9rem; }
 
 /* --- EFECTOS --- */
 .calendar-day { --mag: 1; transform: scale(var(--mag)); }
@@ -174,37 +183,47 @@ border: 1px solid #39E7B3;
 </style>
 </head>
 <body class="p-4 md:p-8">
+<!-- Iconos: Lucide (lucide.dev), licencia ISC -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-log-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 17 5-5-5-5" /><path d="M15 12H3" /><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol>
+<symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-key-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-chart-column" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /><circle cx="18" cy="16" r="3" /><circle cx="6" cy="19" r="3" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
+<symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /><path d="m2.5 21.5 1.4-1.4" /><path d="m20.1 3.9 1.4-1.4" /><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /><path d="m9.6 14.4 4.8-4.8" /></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+</svg>
 
-<div class="container mx-auto max-w-7xl">
+<div class="container mx-auto max-w-6xl">
 
 <!-- BARRA DE SINCRONIZACIÓN, ESTADO DE SEGURIDAD Y USUARIO -->
 <div class="sync-bar mb-6 p-4 bg-card rounded-xl shadow-lg border border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
 <div class="flex flex-wrap items-center gap-3 text-sm">
-<span id="auth-status-dot" class="inline-block w-3 h-3 rounded-full bg-yellow-400 animate-pulse"></span>
-<span id="auth-status-badge" class="font-medium text-yellow-300 bg-gray-800 px-2.5 py-1 rounded-md text-xs border border-yellow-500/30">
-👁️ Modo Lectura (Invitado)
+<span id="auth-status-dot" class="inline-block w-3 h-3 rounded-full bg-[#F2C230]"></span>
+<span id="auth-status-badge" class="font-semibold text-gray-200 text-sm">
+Modo Lectura (Invitado)
 </span>
 <span class="text-gray-400 text-xs hidden sm:inline">|</span>
-<span class="text-gray-300 text-xs font-medium">ID Usuario:</span>
-<span id="user-id-display" class="font-mono text-emerald-400 bg-gray-800 px-2 py-1 rounded text-xs select-all">Cargando...</span>
+<span class="text-gray-400 text-sm">ID Usuario:</span>
+<span id="user-id-display" class="text-gray-200 text-sm font-semibold select-all">Cargando...</span>
 </div>
 
 <div class="flex flex-wrap items-center gap-2">
-<button id="auth-action-btn" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-gray-950 font-bold text-xs rounded-lg transition flex items-center space-x-1 shadow">
-<span>🔐 Iniciar Sesión</span>
-</button>
-<button id="restore-history-btn" class="px-3 py-1.5 bg-amber-600/30 hover:bg-amber-600/50 text-amber-300 text-xs font-semibold rounded-lg transition border border-amber-500/40 flex items-center space-x-1" title="Restaurar datos desde la bitácora de historial">
-<span>🔄 Reconstruir Datos</span>
-</button>
-<button id="copy-key-btn" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-xs font-semibold rounded-lg transition text-gray-200 border border-gray-700 flex items-center space-x-1">
-<span>📋 Copiar ID</span>
-</button>
-<button id="switch-key-btn" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-xs font-semibold rounded-lg transition text-emerald-400 border border-emerald-500/30">
-🔑 Cambiar ID
-</button>
-<button id="export-report-btn" class="px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-semibold rounded-lg transition text-emerald-300 border border-emerald-500/50 flex items-center space-x-1">
-<span>📊 Reportes</span>
-</button>
+<button id="auth-action-btn" class="btn btn-primary"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span>Iniciar Sesión</span></button>
+<button id="restore-history-btn" class="btn" title="Restaurar datos desde la bitácora de historial"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span>Reconstruir Datos</span></button>
+<button id="copy-key-btn" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar ID</span></button>
+<button id="switch-key-btn" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-key-round"/></svg><span>Cambiar ID</span></button>
+<button id="export-report-btn" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span>Reportes</span></button>
 </div>
 </div>
 
@@ -216,78 +235,37 @@ border: 1px solid #39E7B3;
 </nav>
 
 <div id="view-hipertrofia" class="view" role="tabpanel" aria-labelledby="tab-hipertrofia">
-<header class="text-center mb-12 p-6 bg-card rounded-xl shadow-lg">
-<h1 class="text-4xl md:text-5xl font-extrabold text-white mb-2">
-Plan de Entrenamiento MAM & Recursos
-</h1>
-<p class="text-xl text-gray-400 max-w-3xl mx-auto">
-Rutina PPL 6x (Pierna Primero) - Análisis, registro de cargas, calendario y reportes.
-</p>
+<header class="hero">
+<div>
+<h1>Plan de Entrenamiento MAM &amp; Recursos</h1>
+<p>Rutina PPL 6x (Pierna Primero) - Análisis, registro de cargas, calendario y reportes.</p>
+</div>
+<figure class="barbell" id="barbell-hiper"></figure>
 </header>
 
 <!-- SECCIÓN 1: INFOGRAFÍA DE ENLACES Y MÚSICA -->
 <section id="links" class="mb-16">
-<h2 class="text-3xl font-bold text-center primary-color mb-8">Enlaces de Apoyo Rápido</h2>
+<h2 class="section-title">Enlaces de Apoyo Rápido</h2>
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="grid gap-6">
 
-<!-- 1. Pierna -->
-<a href="https://youtu.be/9cQKrDmBrHE?si=xjr3TIsRi6VaiOgE" target="_blank"
-class="block transform transition duration-300 hover:scale-[1.03] hover:shadow-2xl rounded-2xl p-8 bg-card-alt border-b-4 border-cyan-500 shadow-xl flex flex-col items-center justify-center text-center">
-<svg class="w-12 h-12 text-cyan-500 mb-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></polyline></svg>
-<h2 class="text-2xl font-extrabold text-white">PIERNA</h2>
-</a>
-
-<!-- 2. Hombro -->
-<a href="https://youtu.be/zEf4pKoKc70?si=7PSjU27sLdxsqrlr" target="_blank"
-class="block transform transition duration-300 hover:scale-[1.03] hover:shadow-2xl rounded-2xl p-8 bg-card-alt border-b-4 border-cyan-500 shadow-xl flex flex-col items-center justify-center text-center">
-<svg class="w-12 h-12 text-cyan-500 mb-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-<h2 class="text-2xl font-extrabold text-white">HOMBRO</h2>
-</a>
-
-<!-- 3. Espalda -->
-<a href="https://youtu.be/dOIy_izhvjc?si=04ZRFlTuNdv_0RAb" target="_blank"
-class="block transform transition duration-300 hover:scale-[1.03] hover:shadow-2xl rounded-2xl p-8 bg-card-alt border-b-4 border-violet-500 shadow-xl flex flex-col items-center justify-center text-center">
-<svg class="w-12 h-12 text-violet-500 mb-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-<h2 class="text-2xl font-extrabold text-white">ESPALDA</h2>
-</a>
-
-<!-- 4. Bíceps -->
-<a href="https://youtu.be/QO1qtm6ftOc?si=GzSDxsXYhRDbKlk5" target="_blank"
-class="block transform transition duration-300 hover:scale-[1.03] hover:shadow-2xl rounded-2xl p-8 bg-card-alt border-b-4 border-violet-500 shadow-xl flex flex-col items-center justify-center text-center">
-<svg class="w-12 h-12 text-violet-500 mb-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M12 15L15 12L12 9L9 12L12 15Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M12 15L12 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<h2 class="text-2xl font-extrabold text-white">BICEP</h2>
-</a>
-
-<!-- 5. Pecho -->
-<a href="https://www.youtube.com/watch?v=CNusBc4kElM" target="_blank"
-class="block transform transition duration-300 hover:scale-[1.03] hover:shadow-2xl rounded-2xl p-8 bg-card-alt border-b-4 border-lime-500 shadow-xl flex flex-col items-center justify-center text-center">
-<svg class="w-12 h-12 text-lime-500 mb-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M4 12H20M4 12V6M20 12V6M6 6H18C19.1046 6 20 6.89543 20 8V16C20 17.1046 19.1046 18 18 18H6C4.89543 18 4 17.1046 4 16V8C4 6.89543 4.89543 6 6 6Z"/>
-</svg>
-<h2 class="text-2xl font-extrabold text-white">PECHO</h2>
-</a>
-
-<!-- 6. Tricep -->
-<a href="https://youtu.be/8Nkfuhxsl-0?si=lCc2G_S9aiY4XUD" target="_blank"
-class="block transform transition duration-300 hover:scale-[1.03] hover:shadow-2xl rounded-2xl p-8 bg-card-alt border-b-4 border-lime-500 shadow-xl flex flex-col items-center justify-center text-center">
-<svg class="w-12 h-12 text-lime-500 mb-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M14.5 10c.84 0 1.5-.66 1.5-1.5v-3c0-.84-.66-1.5-1.5-1.5h-5c-.84 0-1.5.66-1.5 1.5v3c0 .84 1.5 1.5 1.5 1.5h5zm-5 4c-.84 0-1.5.66-1.5 1.5v3c0 .84 1.5 1.5 1.5 1.5h5c.84 0 1.5-.66 1.5-1.5v-3c0-.84-.66-1.5-1.5-1.5h-5zm-3 0h-2c-.84 0-1.5-.66-1.5-1.5v-3c0-.84-.66-1.5 1.5-1.5h2m13 0h2c.84 0 1.5.66 1.5 1.5v3c0 .84 1.5 1.5-1.5 1.5h-2"/></svg>
-<h2 class="text-2xl font-extrabold text-white">TRICEP</h2>
-</a>
+<div class="videos">
+<a href="https://youtu.be/9cQKrDmBrHE?si=xjr3TIsRi6VaiOgE" target="_blank" rel="noopener" aria-label="Ver video de Pierna"><span class="disc P1"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span>Pierna</a>
+<a href="https://youtu.be/zEf4pKoKc70?si=7PSjU27sLdxsqrlr" target="_blank" rel="noopener" aria-label="Ver video de Hombro"><span class="disc P1"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span>Hombro</a>
+<a href="https://youtu.be/dOIy_izhvjc?si=04ZRFlTuNdv_0RAb" target="_blank" rel="noopener" aria-label="Ver video de Espalda"><span class="disc H1"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span>Espalda</a>
+<a href="https://youtu.be/QO1qtm6ftOc?si=GzSDxsXYhRDbKlk5" target="_blank" rel="noopener" aria-label="Ver video de Bíceps"><span class="disc H1"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span>Bíceps</a>
+<a href="https://www.youtube.com/watch?v=CNusBc4kElM" target="_blank" rel="noopener" aria-label="Ver video de Pecho"><span class="disc E1"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span>Pecho</a>
+<a href="https://youtu.be/8Nkfuhxsl-0?si=lCc2G_S9aiY4XUD" target="_blank" rel="noopener" aria-label="Ver video de Tríceps"><span class="disc E1"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span>Tríceps</a>
+</div>
 
 <!-- MÚSICA PARA ENTRENAR (2 FIJAS + 1 PERSONALIZADA) -->
-<div class="rounded-2xl p-6 bg-card-alt border-b-4 border-cyan-500 shadow-xl md:col-span-2">
-  <h2 class="text-2xl font-bold text-center primary-color mb-4">Música para Entrenar</h2>
+<div class="rounded-lg p-6 bg-card">
+  <h2 class="text-2xl font-bold text-gray-200 mb-4">Música para Entrenar</h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <!-- Playlist #1 Fija -->
     <a href="https://open.spotify.com/playlist/4eGVx0yikldqhmowZqioHI?si=e7d2fcf94db54a9d" target="_blank"
-       class="flex items-center space-x-4 p-4 rounded-xl bg-card transition duration-200 hover:bg-gray-700 hover:shadow-lg border-l-4 border-cyan-500">
-      <svg class="w-8 h-8 text-cyan-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z"/></svg>
+       class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 transition duration-200 hover:bg-gray-700">
+      <svg class="w-6 h-6 text-gray-400 flex-shrink-0" aria-hidden="true"><use href="#i-music"/></svg>
       <div>
         <p class="font-semibold text-lg text-white">Meme trainning</p>
         <p class="text-gray-400 text-sm">Playlist #1</p>
@@ -296,8 +274,8 @@ class="block transform transition duration-300 hover:scale-[1.03] hover:shadow-2
 
     <!-- Playlist #2 Fija -->
     <a href="https://open.spotify.com/playlist/0AHnqlDH4VhAZO7UayBnTG?si=ce26d4b735e8493d" target="_blank"
-       class="flex items-center space-x-4 p-4 rounded-xl bg-card transition duration-200 hover:bg-gray-700 hover:shadow-lg border-l-4 border-cyan-500">
-      <svg class="w-8 h-8 text-cyan-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z"/></svg>
+       class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 transition duration-200 hover:bg-gray-700">
+      <svg class="w-6 h-6 text-gray-400 flex-shrink-0" aria-hidden="true"><use href="#i-music"/></svg>
       <div>
         <p class="font-semibold text-lg text-white">GIMMAX</p>
         <p class="text-gray-400 text-sm">Playlist #2</p>
@@ -305,17 +283,15 @@ class="block transform transition duration-300 hover:scale-[1.03] hover:shadow-2
     </a>
 
     <!-- Playlist #3 Personalizada -->
-    <div class="flex items-center justify-between p-4 rounded-xl bg-card transition duration-200 hover:bg-gray-700 hover:shadow-lg border-l-4 border-emerald-400">
+    <div class="flex items-center justify-between p-4 rounded-lg bg-gray-800 transition duration-200 hover:bg-gray-700">
       <a id="custom-playlist-link" href="#" target="_blank" class="flex items-center space-x-3 overflow-hidden flex-1">
-        <svg class="w-8 h-8 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 9l12-2M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+        <svg class="w-6 h-6 text-gray-400 flex-shrink-0" aria-hidden="true"><use href="#i-music"/></svg>
         <div class="truncate">
           <p id="custom-playlist-title" class="font-semibold text-base text-white truncate">Mi Playlist</p>
           <p class="text-gray-400 text-xs">Playlist #3 (Personal)</p>
         </div>
       </a>
-      <button id="edit-playlist-btn" class="ml-2 px-2.5 py-1 bg-gray-800 hover:bg-gray-600 text-emerald-300 text-xs rounded border border-emerald-500/30 transition">
-        ✏️
-      </button>
+      <button id="edit-playlist-btn" class="btn" aria-label="Editar playlist"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button>
     </div>
   </div>
 </div>
@@ -324,24 +300,15 @@ class="block transform transition duration-300 hover:scale-[1.03] hover:shadow-2
 </section>
 
 <section id="plan-analysis" class="mb-16">
-<h2 class="text-3xl font-bold text-center primary-color mb-8">Análisis de Tu Rutina Semanal (6x PPL)</h2>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-center">
-<div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-[#39E7B3]">
-<p class="text-6xl font-bold primary-color">6</p>
-<p class="text-2xl primary-color font-semibold">Días de Entrenamiento</p>
-</div>
-<div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-cyan-500">
-<p class="text-6xl font-bold text-cyan-500">2x</p>
-<p class="text-2xl text-cyan-500 font-semibold">Frecuencia Semanal</p>
-</div>
-<div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-violet-500">
-<p class="text-6xl font-bold text-violet-500">1</p>
-<p class="text-2xl text-violet-500 font-semibold">Día de Descanso</p>
-</div>
-</div>
-<div class="max-w-xl mx-auto">
-<div class="bg-card rounded-lg shadow-md p-6">
-<h3 class="text-2xl font-bold primary-color text-center mb-6">Volumen Semanal (Series)</h3>
+<h2 class="section-title">Análisis de Tu Rutina Semanal (6x PPL)</h2>
+<dl class="stats">
+<div><dt>Días de Entrenamiento</dt><dd>6</dd></div>
+<div><dt>Frecuencia Semanal</dt><dd>2x</dd></div>
+<div><dt>Día de Descanso</dt><dd>1</dd></div>
+</dl>
+<div class="mt-8">
+<div class="bg-card rounded-lg p-6">
+<h3 class="text-2xl font-bold text-gray-200 mb-6">Volumen Semanal (Series)</h3>
 <div class="chart-container" style="height: 300px;">
 <canvas id="volumeChart"></canvas>
 </div>
@@ -350,21 +317,21 @@ class="block transform transition duration-300 hover:scale-[1.03] hover:shadow-2
 </section>
 
 <section id="calendar" class="mb-16">
-<h2 class="text-3xl font-bold text-center primary-color mb-8">Calendario de 30 Días</h2>
-<p class="text-lg text-gray-400 text-center max-w-3xl mx-auto mb-6">El patrón de entrenamiento es: <strong>3 Días Activos / 1 Día de Descanso</strong> (Pierna -&gt; Halón -&gt; Empuje). <br><span class="text-xs text-emerald-400">💡 Haz clic en cualquier día para cambiar la rutina de esa fecha.</span></p>
+<h2 class="section-title">Calendario de 30 Días</h2>
+<p class="section-note">El patrón de entrenamiento es: <strong>3 Días Activos / 1 Día de Descanso</strong> (Pierna -&gt; Halón -&gt; Empuje). <br><span>Haz clic en cualquier día para cambiar la rutina de esa fecha.</span></p>
 
 <!-- CONTROLES DE FECHA DE INICIO DEL CICLO -->
-<div class="mb-6 bg-gray-900/80 border border-gray-800 p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 max-w-2xl mx-auto">
+<div class="mb-6 bg-card p-4 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-4">
 <div class="flex items-center space-x-3">
-<span class="text-xl">📅</span>
+<span class="text-2xl text-gray-400"><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg></span>
 <div>
-<label for="cycle-start-date" class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider">Fecha de Inicio del Ciclo</label>
+<label for="cycle-start-date" class="block text-sm font-semibold text-gray-200">Fecha de Inicio del Ciclo</label>
 <p class="text-xs text-gray-400">Modifica la fecha aquí para ajustar el inicio de la rotación.</p>
 </div>
 </div>
 <div class="flex items-center space-x-2 w-full sm:w-auto">
 <input type="date" id="cycle-start-date" class="bg-gray-800 border border-gray-700 text-emerald-300 text-sm rounded-lg px-3 py-2 font-mono focus:outline-none focus:border-emerald-400 w-full sm:w-auto">
-<button id="reset-date-btn" class="px-3 py-2 bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-300 border border-gray-700 rounded-lg transition" title="Restablecer al primer día del mes actual">
+<button id="reset-date-btn" class="btn" title="Restablecer al primer día del mes actual">
 Hoy/Mes
 </button>
 </div>
@@ -382,79 +349,73 @@ Hoy/Mes
 </div>
 <div class="calendar-grid" id="calendar-grid-content"></div>
 <div class="mt-8">
-<h4 class="text-lg font-semibold primary-color mb-2">Clave de Rutinas:</h4>
+<h4 class="font-semibold text-gray-200 mb-3">Clave de Rutinas:</h4>
 <div class="flex flex-wrap gap-4 text-sm">
-<span class="px-3 py-1 rounded-full P1 shadow-sm">P1/P2: Pierna/Hombro</span>
-<span class="px-3 py-1 rounded-full H1 shadow-sm">H1/H2: Halón</span>
-<span class="px-3 py-1 rounded-full E1 shadow-sm">E1/E2: Empuje</span>
-<span class="px-3 py-1 rounded-full R shadow-sm">R: Descanso</span>
+<span class="key"><span class="disc disc-s P1">P</span>P1/P2: Pierna/Hombro</span>
+<span class="key"><span class="disc disc-s H1">H</span>H1/H2: Halón</span>
+<span class="key"><span class="disc disc-s E1">E</span>E1/E2: Empuje</span>
+<span class="key"><span class="disc disc-s R">R</span>Descanso</span>
 </div>
 </div>
 </div>
 </section>
 
 <section id="daily-plan" class="mb-12">
-<h2 class="text-3xl font-bold text-center primary-color mb-8">Tu Plan Diario Detallado (Rutinas y Registro)</h2>
+<h2 class="section-title">Tu Plan Diario Detallado (Rutinas y Registro)</h2>
 <div id="accordion-container" class="space-y-4"></div>
 </section>
 </div>
 
 <!-- PESTAÑA 2: FUERZA Y RESISTENCIA -->
 <div id="view-fuerza" class="view" role="tabpanel" aria-labelledby="tab-fuerza" hidden>
-<header class="text-center mb-12 p-6 bg-card rounded-xl shadow-lg">
-<h1 class="text-4xl md:text-5xl font-extrabold text-white mb-2">Fuerza y Resistencia</h1>
-<p class="text-xl text-gray-400 max-w-3xl mx-auto">Rutina semanal de mi coach: biseries, triseries y cardio.</p>
+<header class="hero">
+<div>
+<h1>Fuerza y Resistencia</h1>
+<p>Rutina semanal de mi coach: biseries, triseries y cardio.</p>
+</div>
+<figure class="barbell" id="barbell-fuerza"></figure>
 </header>
 
 <section class="mb-16">
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-<div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-[#39E7B3]">
-<p class="text-6xl font-bold primary-color">5</p>
-<p class="text-2xl primary-color font-semibold">Días de Entrenamiento</p>
-</div>
-<div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-cyan-500">
-<p class="text-6xl font-bold text-cyan-500">80%</p>
-<p class="text-2xl text-cyan-500 font-semibold">De tu Capacidad, RIR 2</p>
-</div>
-<div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-violet-500">
-<p class="text-6xl font-bold text-violet-500">2</p>
-<p class="text-2xl text-violet-500 font-semibold">Días de Descanso</p>
-</div>
-</div>
-<p class="text-sm text-gray-400 text-center mt-4">RIR 2: termina cada serie cuando sientas que aún podrías hacer 2 repeticiones más.</p>
+<dl class="stats">
+<div><dt>Días de Entrenamiento</dt><dd>5</dd></div>
+<div><dt>De tu Capacidad, RIR 2</dt><dd>80%</dd></div>
+<div><dt>Días de Descanso</dt><dd>2</dd></div>
+</dl>
+<p class="text-sm text-gray-400 mt-4">RIR 2: termina cada serie cuando sientas que aún podrías hacer 2 repeticiones más.</p>
 </section>
 
 <section class="mb-16">
-<h2 class="text-3xl font-bold text-center primary-color mb-8">Calendario e Historial</h2>
-<p class="text-lg text-gray-400 text-center max-w-3xl mx-auto mb-6">Descanso: <strong>martes y domingo</strong>. Toca un día para abrir su rutina y registrar en esa fecha.</p>
+<h2 class="section-title">Calendario e Historial</h2>
+<p class="section-note">Descanso: <strong>martes y domingo</strong>. Toca un día para abrir su rutina y registrar en esa fecha.</p>
 <div class="bg-card rounded-lg shadow-xl p-6 md:p-8">
 <div class="flex items-center justify-between gap-1 mb-4">
-<button type="button" id="fx-prev" class="px-3 py-2 bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-200 border border-gray-700 rounded-lg transition">← Antes</button>
+<button type="button" id="fx-prev" class="btn">← Antes</button>
 <button type="button" id="fx-range" title="Volver a la semana actual" class="text-sm font-semibold text-emerald-300 px-2 py-2"></button>
-<button type="button" id="fx-next" class="px-3 py-2 bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-200 border border-gray-700 rounded-lg transition">Después →</button>
+<button type="button" id="fx-next" class="btn">Después →</button>
 </div>
 <div class="calendar-grid text-sm md:text-base mb-4">
 <div class="day-header">Lun</div><div class="day-header">Mar</div><div class="day-header">Mié</div><div class="day-header">Jue</div><div class="day-header">Vie</div><div class="day-header">Sáb</div><div class="day-header">Dom</div>
 </div>
 <div class="calendar-grid" id="fx-calendar"></div>
 <div class="mt-8">
-<h4 class="text-lg font-semibold primary-color mb-2">Clave de Rutinas:</h4>
+<h4 class="font-semibold text-gray-200 mb-3">Clave de Rutinas:</h4>
 <div class="flex flex-wrap gap-4 text-sm" id="fx-legend"></div>
 </div>
 </div>
 </section>
 
 <section class="mb-12">
-<h2 class="text-3xl font-bold text-center primary-color mb-4">Tu Plan Diario Detallado (Rutinas y Registro)</h2>
-<p class="text-sm text-gray-400 text-center mb-6">Al guardar kg o reps, el ejercicio se marca como hecho. Las casillas se reinician cada lunes y todo queda en tu historial.</p>
-<div class="mb-6 bg-gray-900/80 border border-gray-800 p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 max-w-2xl mx-auto">
+<h2 class="section-title">Tu Plan Diario Detallado (Rutinas y Registro)</h2>
+<p class="section-note">Al guardar kg o reps, el ejercicio se marca como hecho. Las casillas se reinician cada lunes y todo queda en tu historial.</p>
+<div class="mb-6 bg-card p-4 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-4">
 <div>
-<label for="fx-date" class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider">Registrando en</label>
+<label for="fx-date" class="block text-sm font-semibold text-gray-200">Registrando en</label>
 <p id="fx-date-text" class="text-sm font-semibold text-white" aria-live="polite"></p>
 </div>
 <div class="flex items-center space-x-2">
 <input type="date" id="fx-date" class="bg-gray-800 border border-gray-700 text-emerald-300 text-sm rounded-lg px-3 py-2 font-mono focus:outline-none focus:border-emerald-400">
-<button type="button" id="fx-date-today" class="px-3 py-2 bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-300 border border-gray-700 rounded-lg transition">Hoy</button>
+<button type="button" id="fx-date-today" class="btn">Hoy</button>
 </div>
 </div>
 <div id="fx-accordion" class="space-y-4"></div>
@@ -470,7 +431,7 @@ Hoy/Mes
 <div id="login-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
 <div class="bg-card border border-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
 <h3 class="text-xl font-bold text-white mb-2 flex items-center space-x-2">
-<span>🔐</span> <span id="login-modal-title">Iniciar Sesión de Administrador</span>
+<svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg> <span id="login-modal-title">Iniciar Sesión de Administrador</span>
 </h3>
 <p class="text-sm text-gray-400 mb-4" id="login-modal-desc">
 Ingresa tu correo y contraseña para habilitar los permisos de modificación y guardado en la nube.
@@ -512,7 +473,7 @@ class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2
 <div id="key-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
 <div class="bg-card border border-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
 <h3 class="text-xl font-bold text-white mb-2 flex items-center space-x-2">
-<span>🔑</span> <span>Vincular ID de Usuario</span>
+<svg class="ico" aria-hidden="true"><use href="#i-key-round"/></svg> <span>Vincular ID de Usuario</span>
 </h3>
 <p class="text-sm text-gray-400 mb-4">
 Ingresa la clave de perfil para sincronizar pesos e historial específicos de ese usuario.
@@ -531,43 +492,22 @@ class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2
 <div class="bg-card border border-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
 <div class="flex justify-between items-center mb-3">
 <h3 id="day-select-title" class="text-lg font-bold text-white flex items-center space-x-2">
-<span>🗓️</span> <span>Seleccionar Rutina Realizada</span>
+<svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg> <span>Seleccionar Rutina Realizada</span>
 </h3>
-<button id="close-day-modal-btn" class="text-gray-400 hover:text-white text-xl">✕</button>
+<button id="close-day-modal-btn" class="btn" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
 </div>
 <p class="text-xs text-gray-400 mb-4">
 Elige la rutina que realizaste este día específico para personalizar tu calendario.
 </p>
 
 <div class="grid grid-cols-1 gap-2 mb-4">
-<button data-key="P1" class="day-option-btn p-3 rounded-xl P1 font-bold text-sm text-left flex justify-between items-center transition hover:opacity-90 shadow">
-<span>P1 - Pierna / Hombro I (P1)</span>
-<span class="text-xs font-mono bg-black/30 px-2 py-0.5 rounded">Pierna</span>
-</button>
-<button data-key="H1" class="day-option-btn p-3 rounded-xl H1 font-bold text-sm text-left flex justify-between items-center transition hover:opacity-90 shadow">
-<span>H1 - Halón - Espalda / Bíceps I (H1)</span>
-<span class="text-xs font-mono bg-black/30 px-2 py-0.5 rounded">Halón</span>
-</button>
-<button data-key="E1" class="day-option-btn p-3 rounded-xl E1 font-bold text-sm text-left flex justify-between items-center transition hover:opacity-90 shadow">
-<span>E1 - Empuje - Pecho / Tríceps I (E1)</span>
-<span class="text-xs font-mono bg-black/30 px-2 py-0.5 rounded">Empuje</span>
-</button>
-<button data-key="P2" class="day-option-btn p-3 rounded-xl P2 font-bold text-sm text-left flex justify-between items-center transition hover:opacity-90 shadow">
-<span>P2 - Pierna / Hombro II (P2)</span>
-<span class="text-xs font-mono bg-black/30 px-2 py-0.5 rounded">Pierna</span>
-</button>
-<button data-key="H2" class="day-option-btn p-3 rounded-xl H2 font-bold text-sm text-left flex justify-between items-center transition hover:opacity-90 shadow">
-<span>H2 - Halón - Espalda / Bíceps II (H2)</span>
-<span class="text-xs font-mono bg-black/30 px-2 py-0.5 rounded">Halón</span>
-</button>
-<button data-key="E2" class="day-option-btn p-3 rounded-xl E2 font-bold text-sm text-left flex justify-between items-center transition hover:opacity-90 shadow">
-<span>E2 - Empuje - Pecho / Tríceps II (E2)</span>
-<span class="text-xs font-mono bg-black/30 px-2 py-0.5 rounded">Empuje</span>
-</button>
-<button data-key="R" class="day-option-btn p-3 rounded-xl R font-bold text-sm text-left flex justify-between items-center transition hover:opacity-90 shadow">
-<span>R - Día de Descanso / Recuperación</span>
-<span class="text-xs font-mono bg-black/30 px-2 py-0.5 rounded">Descanso</span>
-</button>
+<button data-key="P1" class="day-option-btn p-3 rounded-lg font-semibold text-left flex items-center gap-3 transition hover:opacity-90"><span class="disc disc-s P1">P1</span><span>Pierna / Hombro I</span></button>
+<button data-key="H1" class="day-option-btn p-3 rounded-lg font-semibold text-left flex items-center gap-3 transition hover:opacity-90"><span class="disc disc-s H1">H1</span><span>Halón - Espalda / Bíceps I</span></button>
+<button data-key="E1" class="day-option-btn p-3 rounded-lg font-semibold text-left flex items-center gap-3 transition hover:opacity-90"><span class="disc disc-s E1">E1</span><span>Empuje - Pecho / Tríceps I</span></button>
+<button data-key="P2" class="day-option-btn p-3 rounded-lg font-semibold text-left flex items-center gap-3 transition hover:opacity-90"><span class="disc disc-s P2">P2</span><span>Pierna / Hombro II</span></button>
+<button data-key="H2" class="day-option-btn p-3 rounded-lg font-semibold text-left flex items-center gap-3 transition hover:opacity-90"><span class="disc disc-s H2">H2</span><span>Halón - Espalda / Bíceps II</span></button>
+<button data-key="E2" class="day-option-btn p-3 rounded-lg font-semibold text-left flex items-center gap-3 transition hover:opacity-90"><span class="disc disc-s E2">E2</span><span>Empuje - Pecho / Tríceps II</span></button>
+<button data-key="R" class="day-option-btn p-3 rounded-lg font-semibold text-left flex items-center gap-3 transition hover:opacity-90"><span class="disc disc-s R">R</span><span>Día de Descanso / Recuperación</span></button>
 </div>
 
 <div class="flex justify-between items-center pt-2 border-t border-gray-800">
@@ -582,7 +522,7 @@ Restablecer al patrón
 <div id="playlist-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
   <div class="bg-card border border-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
     <h3 class="text-xl font-bold text-white mb-2 flex items-center space-x-2">
-      <span>🎵</span> <span>Mi Playlist Favorita</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-music"/></svg> <span>Mi Playlist Favorita</span>
     </h3>
     <p class="text-sm text-gray-400 mb-4">Ingresa el nombre y enlace de tu lista de Spotify o Apple Music.</p>
     
@@ -609,21 +549,21 @@ Restablecer al patrón
 <div class="bg-card border border-gray-800 rounded-2xl max-w-3xl w-full p-6 shadow-2xl max-h-[90vh] flex flex-col">
 <div class="flex justify-between items-center mb-4">
 <h3 class="text-xl font-bold text-white flex items-center space-x-2">
-<span>📊</span> <span>Reportes para Fisio &amp; Nutrióloga</span>
+<svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg> <span>Reportes para Fisio &amp; Nutrióloga</span>
 </h3>
-<button id="close-report-btn" class="text-gray-400 hover:text-white text-xl">✕</button>
+<button id="close-report-btn" class="btn" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
 </div>
 
 <!-- Pestañas de Selección de Reporte -->
 <div class="flex flex-wrap gap-2 mb-4 bg-gray-900 p-1.5 rounded-xl border border-gray-800">
 <button id="tab-report-cargas" class="report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg bg-emerald-500 text-gray-900 transition">
-🏋️ 1. Cargas por Grupo
+<svg class="ico" aria-hidden="true"><use href="#i-dumbbell"/></svg> 1. Cargas por Grupo
 </button>
 <button id="tab-report-dias" class="report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg bg-gray-800 text-gray-300 hover:text-white transition">
-📅 2. Días Trabajados
+<svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg> 2. Días Trabajados
 </button>
 <button id="tab-report-volumen" class="report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg bg-gray-800 text-gray-300 hover:text-white transition">
-📈 3. Volumen Plan vs Real
+<svg class="ico" aria-hidden="true"><use href="#i-trending-up"/></svg> 3. Volumen Plan vs Real
 </button>
 </div>
 
@@ -635,7 +575,7 @@ Desglose de cargas máximas registradas por grupo muscular (P1/P2 Pierna-Hombro,
 
 <div class="flex justify-end space-x-3">
 <button id="copy-report-text-btn" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold text-sm rounded-lg transition">
-📋 Copiar Reporte Activo
+<svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> Copiar Reporte Activo
 </button>
 </div>
 </div>
@@ -643,7 +583,7 @@ Desglose de cargas máximas registradas por grupo muscular (P1/P2 Pierna-Hombro,
 
 <!-- NOTIFICACIÓN TIPO TOAST -->
 <div id="toast-msg" class="fixed bottom-6 right-6 bg-emerald-500 text-gray-950 font-bold px-4 py-3 rounded-xl shadow-xl transition-all duration-300 transform translate-y-20 opacity-0 z-50 flex items-center space-x-2">
-<span>✓</span>
+<svg class="ico" aria-hidden="true"><use id="toast-icon" href="#i-check"/></svg>
 <span id="toast-text">Guardado</span>
 </div>
 
@@ -701,11 +641,14 @@ let calendarSelections = {};
 let activeReportType = 'cargas'; 
 let selectedDayDateStr = null;
 
-function showToast(text) {
+const ico = (name) => `<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+function showToast(text, kind) {
 const toast = document.getElementById('toast-msg');
 const toastText = document.getElementById('toast-text');
 if (!toast || !toastText) return;
 toastText.textContent = text;
+document.getElementById('toast-icon').setAttribute('href', kind === 'warn' ? '#i-triangle-alert' : '#i-check');
 toast.classList.remove('translate-y-20', 'opacity-0');
 toast.classList.add('translate-y-0', 'opacity-100');
 setTimeout(() => {
@@ -727,25 +670,25 @@ const authActionBtn = document.getElementById('auth-action-btn');
 if ((user && !user.isAnonymous) || isDemoAdmin) {
 isAdminLoggedIn = true;
 const emailStr = isDemoAdmin ? 'admin.demo@mam-gym.app (Demo)' : (user ? user.email : 'Admin');
-if (statusDot) statusDot.className = "inline-block w-3 h-3 rounded-full bg-emerald-400 animate-pulse";
+if (statusDot) statusDot.className = "inline-block w-3 h-3 rounded-full bg-[#3BA55D]";
 if (statusBadge) {
-statusBadge.className = "font-medium text-emerald-300 bg-emerald-950/80 px-2.5 py-1 rounded-md text-xs border border-emerald-500/40";
-statusBadge.textContent = `🟢 Modo Edición (${emailStr})`;
+statusBadge.className = "font-semibold text-gray-200 text-sm";
+statusBadge.textContent = `Modo Edición (${emailStr})`;
 }
 if (authActionBtn) {
-authActionBtn.innerHTML = `<span>🚪 Cerrar Sesión</span>`;
-authActionBtn.className = "px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-red-400 border border-red-500/30 text-xs font-bold rounded-lg transition shadow";
+authActionBtn.innerHTML = `${ico("log-out")}<span>Cerrar Sesión</span>`;
+authActionBtn.className = "btn";
 }
 } else {
 isAdminLoggedIn = false;
-if (statusDot) statusDot.className = "inline-block w-3 h-3 rounded-full bg-yellow-400 animate-pulse";
+if (statusDot) statusDot.className = "inline-block w-3 h-3 rounded-full bg-[#F2C230]";
 if (statusBadge) {
-statusBadge.className = "font-medium text-yellow-300 bg-gray-800 px-2.5 py-1 rounded-md text-xs border border-yellow-500/30";
-statusBadge.textContent = "👁️ Modo Lectura (Invitado)";
+statusBadge.className = "font-semibold text-gray-200 text-sm";
+statusBadge.textContent = "Modo Lectura (Invitado)";
 }
 if (authActionBtn) {
-authActionBtn.innerHTML = `<span>🔐 Iniciar Sesión</span>`;
-authActionBtn.className = "px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-gray-950 font-bold text-xs rounded-lg transition flex items-center space-x-1 shadow";
+authActionBtn.innerHTML = `${ico("log-in")}<span>Iniciar Sesión</span>`;
+authActionBtn.className = "btn btn-primary";
 }
 }
 }
@@ -871,11 +814,17 @@ repsInput.value = exerciseLogs[id].reps;
 });
 
 initCalendar();
+renderHiperBarbell();
+}
+
+function renderHiperBarbell() {
+const plates = ['P1', 'H1', 'E1', 'P2', 'H2', 'E2'].map(k => [k, routineData[k].exercises.some((_, i) => completedExerciseIds.has(`${k}-${i}`)), k]);
+renderBarbell('barbell-hiper', plates, `${plates.filter(p => p[1]).length} de 6 rutinas con ejercicios marcados`);
 }
 
 async function saveExerciseData(id, weight, reps, isCompleted, routineKey, exerciseName) {
 if (!isAdminLoggedIn && !isDemoAdmin) {
-showToast("⚠️ Modo lectura: Inicia sesión o activa el perfil para editar");
+showToast("Modo lectura: Inicia sesión o activa el perfil para editar", "warn");
 return;
 }
 
@@ -938,13 +887,13 @@ timestamp: Date.now()
 }
 
 updateUIState();
-showToast("💾 Datos guardados correctamente");
+showToast("Datos guardados correctamente");
 }
 
 // RESTAURACIÓN AUTOMÁTICA DE DATOS DESDE EL HISTORIAL
 async function restoreFromHistory() {
 if (!db || !userId) return;
-showToast("⏳ Reconstruyendo historial de la cuenta...");
+showToast("Reconstruyendo historial de la cuenta...");
 
 try {
 const colRef = collection(db, `artifacts/${appId}/users/${userId}/exercise_history`);
@@ -979,9 +928,9 @@ const docRef = doc(db, `artifacts/${appId}/users/${userId}/exercise_data`, 'curr
 await setDoc(docRef, saveData, { merge: true });
 
 updateUIState();
-showToast("✅ Registros de la cuenta restaurados con éxito");
+showToast("Registros de la cuenta restaurados con éxito");
 } catch(e) {
-showToast("❌ No se pudieron restaurar los registros antiguos");
+showToast("No se pudieron restaurar los registros antiguos", "warn");
 }
 }
 
@@ -995,7 +944,7 @@ const keys = ['P1', 'H1', 'E1', 'P2', 'H2', 'E2', 'R'];
 keys.forEach((key) => {
 const routine = routineData[key];
 const card = document.createElement('div');
-card.className = "bg-card rounded-xl overflow-hidden shadow-lg border border-gray-800";
+card.className = "bg-card rounded-lg overflow-hidden";
 
 let exercisesHTML = '';
 routine.exercises.forEach((ex, idx) => {
@@ -1011,17 +960,16 @@ ${key !== 'R' ? `
 <div class="flex items-center space-x-2 pl-8 md:pl-0">
 <div class="flex items-center space-x-1">
 <input type="number" id="weight-${id}" placeholder="Kg"
-class="w-16 bg-gray-800 border border-gray-700 text-emerald-300 text-xs rounded px-2 py-1 focus:outline-none focus:border-emerald-400 font-mono">
+class="w-[4.6rem] bg-gray-800 border border-gray-700 text-emerald-300 text-base rounded px-2 py-1 focus:outline-none focus:border-emerald-400 font-mono">
 <span class="text-xs text-gray-400">kg</span>
 </div>
 <div class="flex items-center space-x-1">
 <input type="number" id="reps-${id}" placeholder="Reps"
-class="w-16 bg-gray-800 border border-gray-700 text-emerald-300 text-xs rounded px-2 py-1 focus:outline-none focus:border-emerald-400 font-mono">
+class="w-[4.6rem] bg-gray-800 border border-gray-700 text-emerald-300 text-base rounded px-2 py-1 focus:outline-none focus:border-emerald-400 font-mono">
 <span class="text-xs text-gray-400">reps</span>
 </div>
 <button data-id="${id}" data-key="${key}" data-name="${ex}"
-class="save-ex-btn px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-xs font-bold rounded border border-emerald-500/40 transition">
-💾
+aria-label="Guardar ${ex}" class="save-ex-btn btn" style="min-height:2rem;padding:0 .6rem">${ico('save')}
 </button>
 </div>
 ` : ''}
@@ -1031,10 +979,10 @@ class="save-ex-btn px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500/40 text-em
 
 card.innerHTML = `
 <button class="accordion-button ${key} w-full text-left p-4 md:p-5 flex justify-between items-center transition" aria-expanded="false">
-<span class="font-extrabold text-base md:text-lg">${routine.title}</span>
-<span class="accordion-arrow text-xl">▼</span>
+<span class="flex items-center gap-4"><span class="disc ${key}">${key}</span><span class="font-semibold text-base md:text-lg leading-snug">${routine.title}</span></span>
+<span class="accordion-arrow">${ico('chevron-down')}</span>
 </button>
-<div class="accordion-content hidden p-4 bg-gray-900/50">
+<div class="accordion-content hidden p-4 bg-gray-950 border border-t-0 border-gray-800 rounded-b-lg">
 ${exercisesHTML}
 </div>
 `;
@@ -1153,7 +1101,7 @@ if (modal) modal.classList.remove('hidden');
 
 async function saveCalendarSelection(dateStr, selectedKey) {
 if (!isAdminLoggedIn && !isDemoAdmin) {
-showToast("⚠️ Modo lectura: Inicia sesión o activa el perfil para editar");
+showToast("Modo lectura: Inicia sesión o activa el perfil para editar", "warn");
 return;
 }
 
@@ -1178,7 +1126,7 @@ await setDoc(docRef, saveData, { merge: true });
 }
 
 initCalendar();
-showToast(selectedKey ? `🗓️ Rutina cambiada a ${selectedKey}` : "🗓️ Día restablecido al patrón");
+showToast(selectedKey ? `Rutina cambiada a ${selectedKey}` : "Día restablecido al patrón");
 }
 
 function setupCalendarInteractions() {
@@ -1193,7 +1141,7 @@ dateInput.addEventListener('change', (e) => {
 calendarStartDate = e.target.value;
 localStorage.setItem('mam_cycle_start_date', calendarStartDate);
 initCalendar();
-showToast("📅 Fecha de inicio actualizada");
+showToast("Fecha de inicio actualizada");
 });
 }
 
@@ -1203,7 +1151,7 @@ calendarStartDate = defaultStartDate;
 if (dateInput) dateInput.value = defaultStartDate;
 localStorage.setItem('mam_cycle_start_date', defaultStartDate);
 initCalendar();
-showToast("📅 Calendario restablecido");
+showToast("Calendario restablecido");
 });
 }
 
@@ -1545,9 +1493,9 @@ lines.push(`Fecha de Emisión: ${new Date().toLocaleDateString('es-ES')} ${new D
 lines.push("");
 
 const groups = [
-{ name: "🦵 PIERNA Y HOMBRO (P1 / P2)", keys: ['P1', 'P2'] },
-{ name: "💪 HALÓN - ESPALDA Y BÍCEPS (H1 / H2)", keys: ['H1', 'H2'] },
-{ name: "🏋️ EMPUJE - PECHO Y TRÍCEPS (E1 / E2)", keys: ['E1', 'E2'] }
+{ name: "PIERNA Y HOMBRO (P1 / P2)", keys: ['P1', 'P2'] },
+{ name: "HALÓN - ESPALDA Y BÍCEPS (H1 / H2)", keys: ['H1', 'H2'] },
+{ name: "EMPUJE - PECHO Y TRÍCEPS (E1 / E2)", keys: ['E1', 'E2'] }
 ];
 
 groups.forEach(group => {
@@ -1558,7 +1506,7 @@ lines.push(`-------------------------------------------------`);
 group.keys.forEach(key => {
 const routine = routineData[key];
 if (!routine) return;
-lines.push(` 📌 ${routine.title}`);
+lines.push(` ${routine.title}`);
 
 routine.exercises.forEach((ex, i) => {
 const id = `${key}-${i}`;
@@ -1570,7 +1518,7 @@ const repsStr = (log && log.reps) ? `${log.reps} reps` : 'Sin reps';
 const statusStr = isDone ? '[COMPLETADO]' : '[EN PROCESO]';
 
 lines.push(` • ${ex}`);
-lines.push(` ➔ Carga Actual: ${weightStr} | Reps: ${repsStr} ${statusStr}`);
+lines.push(` Carga Actual: ${weightStr} | Reps: ${repsStr} ${statusStr}`);
 });
 lines.push("");
 });
@@ -1609,20 +1557,20 @@ if (rec.routineKey) dateMap[dateKey].routines.add(rec.routineKey);
 });
 
 const uniqueDays = Object.keys(dateMap);
-lines.push(`📊 RESUMEN DE ASISTENCIA:`);
+lines.push(`RESUMEN DE ASISTENCIA:`);
 lines.push(` • Total de días activos registrados: ${uniqueDays.length} día(s)`);
 lines.push(` • Total de interacciones con ejercicios: ${historyRecords.length}`);
 lines.push(` • Ejercicios marcados actualmente como completos: ${completedExerciseIds.size}`);
 lines.push("");
-lines.push(`📅 HISTORIAL DETALLADO POR FECHA DE ENTRENAMIENTO:`);
+lines.push(`HISTORIAL DETALLADO POR FECHA DE ENTRENAMIENTO:`);
 
 if (uniqueDays.length === 0) {
-lines.push(" (Aún no hay días registrados. Ingresa tus pesos y haz clic en 💾 para registrar tus días de entrenamiento).");
+lines.push(" (Aún no hay días registrados. Ingresa tus pesos y haz clic en Guardar para registrar tus días de entrenamiento).");
 } else {
 uniqueDays.forEach(date => {
 const info = dateMap[date];
 const routinesStr = Array.from(info.routines).join(", ") || 'Rutina';
-lines.push(` 🗓️ ${date} [Rutinas: ${routinesStr}]`);
+lines.push(` ${date} [Rutinas: ${routinesStr}]`);
 lines.push(` - Ejercicios trabajados: ${info.exercises.size}`);
 lines.push(` - Registros de carga realizados: ${info.count}`);
 });
@@ -1667,13 +1615,13 @@ if (!isNaN(reps)) totalRepsDone += reps;
 if (!isNaN(reps) && !isNaN(weight)) totalWeightLiftedKg += (reps * weight);
 });
 
-lines.push(`🎯 METRICAS GENERALES DE RENDIMIENTO:`);
+lines.push(`METRICAS GENERALES DE RENDIMIENTO:`);
 lines.push(` • Ejercicios Totales en el Plan: 54 ejercicios`);
 lines.push(` • Ejercicios Completados: ${totalCompletedExercises} / 54 (${Math.round((totalCompletedExercises/54)*100)}% de avance)`);
 lines.push(` • Repeticiones Totales Levantadas: ${totalRepsDone} reps`);
 lines.push(` • Tonnage Estimado (Peso x Reps): ${totalWeightLiftedKg.toLocaleString('es-ES')} kg acumulados`);
 lines.push("");
-lines.push(`📈 COMPARATIVA DE VOLUMEN DE SERIES SEMANALES:`);
+lines.push(`COMPARATIVA DE VOLUMEN DE SERIES SEMANALES:`);
 lines.push(`-------------------------------------------------`);
 lines.push(` Grupo Muscular | Meta Semanal | Estado Activo`);
 lines.push(`-------------------------------------------------`);
@@ -1765,7 +1713,7 @@ setFuerzaState(data);
 
 async function saveFuerza(id, isCompleted) {
 if (!isAdminLoggedIn && !isDemoAdmin) {
-showToast("⚠️ Modo lectura: Inicia sesión o activa el perfil para editar");
+showToast("Modo lectura: Inicia sesión o activa el perfil para editar", "warn");
 updateFuerzaUI();
 return;
 }
@@ -1798,11 +1746,11 @@ if (db && userId) {
 try {
 await setDoc(doc(db, `artifacts/${appId}/users/${userId}/exercise_data`, 'current'), { fuerza: saved }, { merge: true });
 } catch (e) {
-showToast("⚠️ Guardado solo en este dispositivo");
+showToast("Guardado solo en este dispositivo", "warn");
 return;
 }
 }
-showToast(isCompleted ? `💾 Guardado: ${fxFmt(when)}` : "↩️ Ejercicio desmarcado");
+showToast(isCompleted ? `Guardado: ${fxFmt(when)}` : "Ejercicio desmarcado");
 }
 
 function updateFuerzaUI() {
@@ -1827,6 +1775,10 @@ const hist = document.getElementById(`fx-hist-${id}`);
 if (hist) hist.textContent = fxEntries(id).slice(-3).reverse().map(h => `${fxFmt(h.date)}: ${h.sets || fxLoad(h)}`).join('\n');
 });
 renderFuerzaCalendar();
+const monday = fxMonday(fxToday());
+const week = Array.from({ length: 7 }, (_, i) => fxRoutines(fxAdd(monday, i))).flat();
+const plates = Object.keys(fuerzaData).map(k => [k, week.includes(k), k]);
+renderBarbell('barbell-fuerza', plates, `Esta semana: ${plates.filter(p => p[1]).length} de 5 rutinas`);
 }
 
 function setFuerzaDate(ymd) {
@@ -1932,7 +1884,7 @@ window.scrollTo({ top: y, behavior: 'smooth' });
 
 function initFuerza() {
 const container = document.getElementById('fx-accordion');
-const field = (id, k, label, unit) => `<div class="flex items-center space-x-1"><input type="number" inputmode="decimal" min="0" id="fx-${k}-${id}" placeholder="${label}" aria-label="${label}" class="w-16 bg-gray-800 border border-gray-700 text-emerald-300 text-xs rounded px-2 py-1 focus:outline-none focus:border-emerald-400 font-mono"><span class="text-xs text-gray-400">${unit}</span></div>`;
+const field = (id, k, label, unit) => `<div class="flex items-center space-x-1"><input type="number" inputmode="decimal" min="0" id="fx-${k}-${id}" placeholder="${label}" aria-label="${label}" class="w-[4.6rem] bg-gray-800 border border-gray-700 text-emerald-300 text-base rounded px-2 py-1 focus:outline-none focus:border-emerald-400 font-mono"><span class="text-xs text-gray-400">${unit}</span></div>`;
 Object.entries(fuerzaData).forEach(([key, r]) => {
 let n = 0;
 const blocks = r.bloques.map(([name, exs]) => {
@@ -1943,25 +1895,25 @@ const timed = / min$/.test(rx);
 return `<div id="fx-container-${id}" class="exercise-item-container px-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
 <label class="flex items-center space-x-3 flex-1 cursor-pointer">
 <input type="checkbox" id="fx-check-${id}" data-id="${id}" class="fx-check w-5 h-5 flex-shrink-0 rounded border-gray-700 text-emerald-500 focus:ring-emerald-400 bg-gray-800 cursor-pointer">
-<span><span class="exercise-title block text-sm md:text-base font-semibold text-gray-200">${serie ? `A${j + 1} · ` : ''}${ex}</span><span class="block text-xs md:text-sm text-gray-400">${rx}</span><span id="fx-hist-${id}" class="block text-xs text-emerald-400 whitespace-pre-line"></span></span>
+<span><span class="exercise-title block text-sm md:text-base font-semibold text-gray-200">${serie ? `A${j + 1} · ` : ''}${ex}</span><span class="block text-xs md:text-sm text-gray-400">${rx}</span><span id="fx-hist-${id}" class="block text-sm text-gray-300 whitespace-pre-line"></span></span>
 </label>
-${timed ? '' : `<div class="flex items-center space-x-2 pl-8 md:pl-0">${field(id, 'weight', 'Kg', 'kg')}${field(id, 'reps', 'Reps', 'reps')}<button type="button" data-id="${id}" aria-label="Guardar ${ex}" class="fx-save px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-xs font-bold rounded border border-emerald-500/40 transition">💾</button></div>`}
+${timed ? '' : `<div class="flex items-center space-x-2 pl-8 md:pl-0">${field(id, 'weight', 'Kg', 'kg')}${field(id, 'reps', 'Reps', 'reps')}<button type="button" data-id="${id}" aria-label="Guardar ${ex}" class="fx-save btn" style="min-height:2rem;padding:0 .6rem">${ico('save')}</button></div>`}
 </div>`;
 }).join('');
 return `<div class="fx-block"><div class="fx-block-head"><span>${name}</span>${serie ? `<span>${exs[0][1].split(' ')[0]} series</span>` : ''}</div>${rows}</div>`;
 }).join('');
 const card = document.createElement('div');
-card.className = 'bg-card rounded-xl overflow-hidden shadow-lg border border-gray-800';
+card.className = 'bg-card rounded-lg overflow-hidden';
 card.innerHTML = `<button type="button" id="fx-btn-${key}" class="accordion-button ${key} w-full text-left p-4 md:p-5 flex justify-between items-center gap-3 transition" aria-expanded="false">
-<span><span class="block font-extrabold text-base md:text-lg">${r.dia} (${key}) - ${r.title}</span><span class="block text-xs md:text-sm opacity-90">${n} ejercicios · ${r.min} min</span></span>
-<span class="accordion-arrow text-xl">▼</span></button>
-<div class="hidden p-4 bg-gray-900/50"><p class="text-xs text-gray-400 mb-4"><strong class="text-gray-300">Equipo:</strong> ${r.equipo}.</p>${blocks}</div>`;
+<span class="flex items-center gap-4"><span class="disc ${key}">${key}</span><span><span class="block font-semibold text-base md:text-lg leading-snug">${r.dia}: ${r.title}</span><span class="block text-sm text-gray-400">${n} ejercicios, ${r.min} min</span></span></span>
+<span class="accordion-arrow">${ico('chevron-down')}</span></button>
+<div class="hidden p-4 bg-gray-950 border border-t-0 border-gray-800 rounded-b-lg"><p class="text-xs text-gray-400 mb-4"><strong class="text-gray-300">Equipo:</strong> ${r.equipo}.</p>${blocks}</div>`;
 container.appendChild(card);
 const btn = card.querySelector('button');
 btn.addEventListener('click', () => toggleFuerza(btn, btn.getAttribute('aria-expanded') !== 'true'));
-document.getElementById('fx-legend').insertAdjacentHTML('beforeend', `<span class="px-3 py-1 rounded-full ${key} shadow-sm">${key}: ${r.title}</span>`);
+document.getElementById('fx-legend').insertAdjacentHTML('beforeend', `<span class="key"><span class="disc disc-s ${key}">${key}</span>${r.title}</span>`);
 });
-document.getElementById('fx-legend').insertAdjacentHTML('beforeend', '<span class="px-3 py-1 rounded-full R shadow-sm">R: Descanso</span>');
+document.getElementById('fx-legend').insertAdjacentHTML('beforeend', '<span class="key"><span class="disc disc-s R">R</span>Descanso</span>');
 container.querySelectorAll('.fx-check').forEach(c => c.addEventListener('change', () => saveFuerza(c.dataset.id, c.checked)));
 container.querySelectorAll('.fx-save').forEach(b => b.addEventListener('click', () => saveFuerza(b.dataset.id, true)));
 document.getElementById('fx-prev').addEventListener('click', () => { fxOffset -= 4; renderFuerzaCalendar(); });
@@ -1970,6 +1922,19 @@ document.getElementById('fx-range').addEventListener('click', () => { fxOffset =
 document.getElementById('fx-date').addEventListener('change', (e) => setFuerzaDate(e.target.value));
 document.getElementById('fx-date-today').addEventListener('click', () => setFuerzaDate(null));
 updateFuerzaUI();
+}
+
+// Barra olímpica: cada rutina es un disco; se pinta cuando ya la entrenaste
+function renderBarbell(id, items, caption) {
+const fig = document.getElementById(id);
+if (!fig) return;
+const w = 30, gap = 5, x0 = 172;
+const plates = items.map(([key, on, label], i) => {
+const h = 138 - i * (items.length > 5 ? 11 : 13), x = x0 + i * (w + gap);
+return `<g class="${key}"><rect x="${x + 1}" y="${75 - h / 2}" width="${w - 2}" height="${h}" rx="5" style="fill:${on ? 'var(--k)' : '#26292B'};stroke:var(--k);stroke-width:2;${on ? '' : 'stroke-dasharray:4 4;stroke-opacity:.75'}"/><text x="${x + w / 2}" y="81" text-anchor="middle" style="font:700 17px 'Barlow Condensed',sans-serif;fill:${on ? 'var(--on)' : '#CDD1D2'}">${label}</text></g>`;
+}).join('');
+const end = x0 + items.length * (w + gap) + 26;
+fig.innerHTML = `<svg viewBox="0 0 ${end + 24} 150" role="img" aria-label="${caption}"><rect x="0" y="71" width="150" height="8" fill="#8D9498"/><rect x="${x0 - 8}" y="67" width="${end - x0 + 8}" height="16" rx="3" fill="#A9AFB3"/><rect x="148" y="55" width="16" height="40" rx="3" fill="#CDD1D2"/>${plates}</svg><figcaption>${caption}</figcaption>`;
 }
 
 // ================= EFECTOS =================
@@ -2076,6 +2041,7 @@ initFirebase();
 
 const ctx = document.getElementById('volumeChart')?.getContext('2d');
 if (ctx) {
+Chart.defaults.font.family = 'Barlow, system-ui, sans-serif';
 new Chart(ctx, { 
 type: 'bar', 
 data: { 
@@ -2083,7 +2049,7 @@ labels: ['Pecho', 'Tríceps', 'Espalda', 'Bíceps', 'Hombro', 'Pierna'],
 datasets: [{ 
 label: 'Series', 
 data: [21, 20, 22, 18, 18, 31], 
-backgroundColor: ['#34d399', '#059669', '#16a34a', '#a3e635', '#eab308', '#f59e0b'] 
+backgroundColor: ['#E04545', '#E04545', '#F2C230', '#F2C230', '#3F7FEA', '#3F7FEA'], borderRadius: 4, maxBarThickness: 64 
 }] 
 }, 
 options: { 
@@ -2091,8 +2057,8 @@ responsive: true,
 maintainAspectRatio: false, 
 plugins: { legend: { display: false } }, 
 scales: { 
-y: { beginAtZero: true, grid: { color: '#374151' }, ticks: { color: '#e5e7eb' } }, 
-x: { ticks: { color: '#e5e7eb' } } 
+y: { beginAtZero: true, grid: { color: '#3A3F42' }, border: { display: false }, ticks: { color: '#A9AFB3' } }, 
+x: { grid: { display: false }, ticks: { color: '#E4E5E3', font: { size: 14 } } } 
 } 
 } 
 });
@@ -2101,6 +2067,7 @@ x: { ticks: { color: '#e5e7eb' } }
 initCalendar();
 setupCalendarInteractions();
 initAccordion();
+renderHiperBarbell();
 initFuerza();
 setupPlanTabs();
 setupSharedModals();
@@ -2156,7 +2123,7 @@ if (savePlaylistBtn) {
     }
 
     if (playlistModal) playlistModal.classList.add('hidden');
-    showToast("🎵 Playlist guardada");
+    showToast("Playlist guardada");
   });
 }
 });
