@@ -126,10 +126,12 @@ border: 1px solid #39E7B3;
 
 /* --- PESTAÑAS DE PLANES --- */
 .view[hidden] { display: none; }
-.tab-bar { display: flex; gap: 4px; padding: 5px; background-color: #111827; border: 1px solid #1f2937; border-radius: 999px; max-width: 640px; margin: 0 auto 1.5rem; position: sticky; top: 8px; z-index: 40; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
-.tab-btn { flex: 1; border-radius: 999px; padding: 0.7rem 0.6rem; font-weight: 800; font-size: 0.85rem; line-height: 1.15; letter-spacing: 0.02em; color: #d1d5db; transition: background-color 0.2s, color 0.2s; }
+.tab-bar { display: flex; gap: 4px; padding: 5px; background-color: rgba(17, 24, 39, 0.72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid #1f2937; border-radius: 999px; max-width: 640px; margin: 0 auto 1.5rem; position: sticky; top: 8px; z-index: 40; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+.tab-btn { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; border-radius: 999px; padding: 0.7rem 0.6rem; font-weight: 800; font-size: 0.85rem; line-height: 1.15; letter-spacing: 0.02em; color: #d1d5db; transition: background-color 0.2s, color 0.2s; }
 .tab-btn:hover { color: #ffffff; }
-.tab-btn.active { background-color: #39E7B3; color: #111827; }
+.tab-btn.active { color: #111827; }
+.tab-pill { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 7px); border-radius: 999px; background-color: #39E7B3; }
+.tab-bar[data-active="tab-fuerza"] .tab-pill { transform: translateX(calc(100% + 4px)); }
 .tab-btn:focus-visible { outline: 2px solid #a5f3fc; outline-offset: 2px; }
 @media (max-width: 480px) { .tab-btn { font-size: 0.72rem; padding: 0.65rem 0.4rem; } }
 
@@ -144,6 +146,31 @@ border: 1px solid #39E7B3;
 .fx-selected { outline: 3px solid #39E7B3; outline-offset: 1px; }
 .fx-block .exercise-item-container { padding: 12px 16px; }
 .fx-block-head { display: flex; justify-content: space-between; padding: 8px 16px; background-color: #1f2937; color: #39E7B3; font-weight: 700; font-size: 0.8rem; }
+
+/* --- EFECTOS --- */
+.calendar-day { --mag: 1; transform: scale(var(--mag)); }
+.calendar-day:hover { transform: scale(var(--mag)); }
+.modal-closing.hidden { display: flex !important; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+.tab-pill { transition: transform 0.38s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.calendar-day { transition: transform 0.16s ease-out, box-shadow 0.16s ease-out; }
+.calendar-day:active { transform: scale(1.1); z-index: 5; }
+.accordion-button[aria-expanded="true"] + div { animation: fx-reveal 0.28s ease-out; }
+.view-enter { animation: fx-enter 0.32s ease-out; }
+/* Cambio de pestaña: fundido con desenfoque; barra y encabezado se conservan */
+.sync-bar { view-transition-name: sync-bar; }
+.tab-bar { view-transition-name: plan-tabs; }
+.view:not([hidden]) > header { view-transition-name: plan-hero; }
+::view-transition-group(plan-tabs) { z-index: 2; }
+::view-transition-old(sync-bar), ::view-transition-old(plan-tabs) { display: none; }
+::view-transition-new(sync-bar), ::view-transition-new(plan-tabs) { animation: none; }
+::view-transition-group(*) { animation-duration: 0.36s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(root) { animation: fx-out 0.22s ease-in both; }
+::view-transition-new(root) { animation: fx-enter 0.36s ease-out both; }
+}
+@keyframes fx-reveal { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes fx-enter { from { opacity: 0; filter: blur(8px); } }
+@keyframes fx-out { to { opacity: 0; filter: blur(8px); } }
 </style>
 </head>
 <body class="p-4 md:p-8">
@@ -151,7 +178,7 @@ border: 1px solid #39E7B3;
 <div class="container mx-auto max-w-7xl">
 
 <!-- BARRA DE SINCRONIZACIÓN, ESTADO DE SEGURIDAD Y USUARIO -->
-<div class="mb-6 p-4 bg-card rounded-xl shadow-lg border border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="sync-bar mb-6 p-4 bg-card rounded-xl shadow-lg border border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
 <div class="flex flex-wrap items-center gap-3 text-sm">
 <span id="auth-status-dot" class="inline-block w-3 h-3 rounded-full bg-yellow-400 animate-pulse"></span>
 <span id="auth-status-badge" class="font-medium text-yellow-300 bg-gray-800 px-2.5 py-1 rounded-md text-xs border border-yellow-500/30">
@@ -182,7 +209,8 @@ border: 1px solid #39E7B3;
 </div>
 
 <!-- PESTAÑAS -->
-<nav class="tab-bar" role="tablist" aria-label="Planes de entrenamiento">
+<nav class="tab-bar" role="tablist" aria-label="Planes de entrenamiento" data-active="tab-hipertrofia">
+<span class="tab-pill" aria-hidden="true"></span>
 <button type="button" class="tab-btn active" role="tab" id="tab-hipertrofia" aria-controls="view-hipertrofia" aria-selected="true">HIPERTROFIA ATHLEAN X</button>
 <button type="button" class="tab-btn" role="tab" id="tab-fuerza" aria-controls="view-fuerza" aria-selected="false">FUERZA Y RESISTENCIA</button>
 </nav>
@@ -1944,19 +1972,99 @@ document.getElementById('fx-date-today').addEventListener('click', () => setFuer
 updateFuerzaUI();
 }
 
+// ================= EFECTOS =================
+const fxCalm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Lupa: con mouse, el día señalado crece y los vecinos lo acompañan
+function setupMagnify(grid) {
+if (!grid || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+let frame = 0;
+const reset = () => { cancelAnimationFrame(frame); grid.querySelectorAll('.calendar-day').forEach(d => { d.style.removeProperty('--mag'); d.style.zIndex = ''; }); };
+grid.addEventListener('pointermove', (e) => {
+if (fxCalm()) return;
+cancelAnimationFrame(frame);
+frame = requestAnimationFrame(() => {
+const box = grid.getBoundingClientRect();
+const x = e.clientX - box.left, y = e.clientY - box.top;
+grid.querySelectorAll('.calendar-day').forEach(d => {
+const reach = d.offsetWidth * 1.7;
+const dist = Math.hypot(x - (d.offsetLeft - grid.offsetLeft + d.offsetWidth / 2), y - (d.offsetTop - grid.offsetTop + d.offsetHeight / 2));
+const near = Math.max(0, 1 - dist / reach);
+d.style.setProperty('--mag', (1 + 0.2 * near * near * (3 - 2 * near)).toFixed(3));
+d.style.zIndex = near > 0 ? String(Math.ceil(near * 10)) : '';
+});
+});
+});
+grid.addEventListener('pointerleave', reset);
+}
+
+// Elemento compartido: cada ventana nace del botón o día que la abrió y regresa a él
+function setupSharedModals() {
+let origin = null;
+document.addEventListener('click', (e) => {
+const el = e.target.closest('button, .calendar-day');
+if (el && !el.closest('[id$="-modal"]')) origin = { el, parent: el.parentElement, index: Array.from(el.parentElement.children).indexOf(el) };
+}, true);
+document.querySelectorAll('[id$="-modal"]').forEach(modal => {
+const panel = modal.firstElementChild;
+let open = !modal.classList.contains('hidden');
+let from = null, running = [];
+const stop = () => { running.forEach(a => a.cancel()); running = []; modal.classList.remove('modal-closing'); };
+// Transformación que coloca el panel encima del elemento de origen
+const seat = () => {
+let el = from && (from.el.isConnected ? from.el : from.parent.isConnected && from.parent.children[from.index]);
+if (!el) return null;
+const a = el.getBoundingClientRect(), b = panel.getBoundingClientRect();
+if (!a.width || !b.width || a.bottom < 0 || a.top > innerHeight) return null;
+return { transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width}, ${a.height / b.height})`, backgroundColor: getComputedStyle(el).backgroundColor };
+};
+const play = (opening) => {
+const start = seat() || { transform: 'scale(0.94)' };
+const time = opening ? { duration: 340, easing: 'cubic-bezier(0.2, 0.85, 0.25, 1)' } : { duration: 210, easing: 'ease-in', fill: 'forwards' };
+const run = (el, frame, t) => running.push(el.animate(opening ? [frame, {}] : [{}, frame], { ...time, ...t }));
+run(modal, { backgroundColor: 'rgba(0,0,0,0)', backdropFilter: 'blur(0px)', webkitBackdropFilter: 'blur(0px)' });
+run(panel, { ...start, opacity: 0.2 });
+Array.from(panel.children).forEach(c => run(c, { opacity: 0 }, opening ? { delay: 90, duration: 250, fill: 'backwards' } : { duration: 110 }));
+};
+new MutationObserver(() => {
+const now = !modal.classList.contains('hidden');
+if (now === open) return;
+open = now;
+stop();
+if (fxCalm()) return;
+if (open) { from = origin; play(true); return; }
+modal.classList.add('modal-closing');
+play(false);
+const mine = running;
+Promise.all(mine.map(a => a.finished)).then(() => { if (running === mine) stop(); }).catch(() => {});
+}).observe(modal, { attributes: true, attributeFilter: ['class'] });
+});
+}
+
 function setupPlanTabs() {
 const tabs = Array.from(document.querySelectorAll('.tab-btn'));
-const show = (id) => tabs.forEach(t => {
+const show = (id) => {
+document.querySelector('.tab-bar').dataset.active = id;
+tabs.forEach(t => {
 const on = t.id === id;
 t.classList.toggle('active', on);
 t.setAttribute('aria-selected', String(on));
 document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
 });
+};
 tabs.forEach(t => t.addEventListener('click', () => {
 if (t.classList.contains('active')) return;
-show(t.id);
+const change = () => { show(t.id); window.scrollTo({ top: 0, behavior: 'instant' }); };
+if (document.startViewTransition && !fxCalm()) {
+const vt = document.startViewTransition(change);
+[vt.ready, vt.finished].forEach(p => p.catch(() => {}));
+} else {
+change();
+const view = document.getElementById(t.getAttribute('aria-controls'));
+view.classList.add('view-enter');
+view.addEventListener('animationend', (e) => { if (e.target === view) view.classList.remove('view-enter'); });
+}
 try { localStorage.setItem('mam_plan_tab', t.id); } catch (e) {}
-window.scrollTo({ top: 0, behavior: 'instant' });
 }));
 let saved = null;
 try { saved = localStorage.getItem('mam_plan_tab'); } catch (e) {}
@@ -1995,6 +2103,9 @@ setupCalendarInteractions();
 initAccordion();
 initFuerza();
 setupPlanTabs();
+setupSharedModals();
+setupMagnify(document.getElementById('calendar-grid-content'));
+setupMagnify(document.getElementById('fx-calendar'));
 setupAuthModals();
 setupSyncAndReportModals();
 
