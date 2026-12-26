@@ -1705,7 +1705,8 @@ F5: { dia: 'Sábado', dow: 5, title: 'Bíceps, tríceps y abdomen', min: 115, eq
 };
 
 // Registro propio, separado del de Hipertrofia:
-// logs = últimos kg/reps, sessions = ejercicios hechos por fecha, history = kg/reps por fecha
+// logs = últimos kg/reps, sessions = ejercicios hechos por fecha,
+// history = kg/reps por fecha (sets = detalle por serie de lo importado de Fitmentor)
 let fuerzaState = { logs: {}, sessions: {}, history: {} };
 let fxPicked = null; // fecha elegida para registrar; null = hoy
 let fxOffset = 0; // semanas que se desplazó el calendario
@@ -1747,11 +1748,11 @@ let when = fxDate();
 if (isCompleted) {
 if (week.length) when = week[0]; // ya estaba hecho esta semana: se corrige ese mismo registro
 else sessions[when] = [...(fuerzaState.sessions[when] || []), id];
-if (log.weight || log.reps || fuerzaState.history[when]?.[id]) history[when] = { [id]: log };
+if (log.weight || log.reps || fuerzaState.history[when]?.[id]) history[when] = { [id]: { ...log, sets: '' } };
 } else {
 week.forEach(d => {
 sessions[d] = fuerzaState.sessions[d].filter(x => x !== id);
-if (fuerzaState.history[d]?.[id]) history[d] = { [id]: { weight: '', reps: '' } };
+if (fuerzaState.history[d]?.[id]) history[d] = { [id]: { weight: '', reps: '', sets: '' } };
 });
 }
 Object.assign(fuerzaState.sessions, sessions);
@@ -1795,7 +1796,7 @@ const input = document.getElementById(`fx-${k}-${id}`);
 if (input && input !== document.activeElement) input.value = log[k] || '';
 });
 const hist = document.getElementById(`fx-hist-${id}`);
-if (hist) hist.textContent = fxEntries(id).slice(-3).reverse().map(h => `${fxFmt(h.date)}: ${fxLoad(h)}`).join('  ·  ');
+if (hist) hist.textContent = fxEntries(id).slice(-3).reverse().map(h => `${fxFmt(h.date)}: ${h.sets || fxLoad(h)}`).join('\n');
 });
 renderFuerzaCalendar();
 }
@@ -1868,7 +1869,7 @@ fuerzaState.sessions[d].forEach(id => {
 const [key, i] = id.split('-');
 const ex = fuerzaData[key] && fxExercises(key)[i];
 const h = fuerzaState.history[d]?.[id];
-if (ex) lines.push(` - ${ex[0]}${h && fxLoad(h) ? ': ' + fxLoad(h) : ''}`);
+if (ex) lines.push(` - ${ex[0]}${h && fxLoad(h) ? ': ' + (h.sets || fxLoad(h)) : ''}`);
 });
 lines.push('');
 });
@@ -1914,7 +1915,7 @@ const timed = / min$/.test(rx);
 return `<div id="fx-container-${id}" class="exercise-item-container px-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
 <label class="flex items-center space-x-3 flex-1 cursor-pointer">
 <input type="checkbox" id="fx-check-${id}" data-id="${id}" class="fx-check w-5 h-5 flex-shrink-0 rounded border-gray-700 text-emerald-500 focus:ring-emerald-400 bg-gray-800 cursor-pointer">
-<span><span class="exercise-title block text-sm md:text-base font-semibold text-gray-200">${serie ? `A${j + 1} · ` : ''}${ex}</span><span class="block text-xs md:text-sm text-gray-400">${rx}</span><span id="fx-hist-${id}" class="block text-xs text-emerald-400"></span></span>
+<span><span class="exercise-title block text-sm md:text-base font-semibold text-gray-200">${serie ? `A${j + 1} · ` : ''}${ex}</span><span class="block text-xs md:text-sm text-gray-400">${rx}</span><span id="fx-hist-${id}" class="block text-xs text-emerald-400 whitespace-pre-line"></span></span>
 </label>
 ${timed ? '' : `<div class="flex items-center space-x-2 pl-8 md:pl-0">${field(id, 'weight', 'Kg', 'kg')}${field(id, 'reps', 'Reps', 'reps')}<button type="button" data-id="${id}" aria-label="Guardar ${ex}" class="fx-save px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-xs font-bold rounded border border-emerald-500/40 transition">💾</button></div>`}
 </div>`;
