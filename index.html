@@ -684,8 +684,11 @@ Volumen
 <div id="report-body" class="rep-body" tabindex="0"></div>
 
 <div class="flex justify-end space-x-3">
-<button id="copy-report-text-btn" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold text-sm rounded-lg transition">
+<button id="copy-report-text-btn" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 font-bold text-sm rounded-lg transition">
 Copiar como texto
+</button>
+<button id="pdf-report-btn" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold text-sm rounded-lg transition">
+Resumen en PDF
 </button>
 </div>
 </div>
@@ -1500,6 +1503,7 @@ showToast("ID actualizado correctamente");
 }
 
 document.querySelectorAll('[data-report]').forEach(btn => btn.addEventListener('click', () => {
+repLoadPdf().catch(() => {});
 repState.history = null;
 repState.key = null;
 repState.back = 0;
@@ -1517,6 +1521,8 @@ if (reportModal) reportModal.classList.add('hidden');
 if (tabCargas) tabCargas.addEventListener('click', () => setReportTab('cargas'));
 if (tabDias) tabDias.addEventListener('click', () => setReportTab('dias'));
 if (tabVolumen) tabVolumen.addEventListener('click', () => setReportTab('volumen'));
+
+document.getElementById('pdf-report-btn').addEventListener('click', repSavePdf);
 
 if (copyReportTextBtn) {
 copyReportTextBtn.addEventListener('click', async () => {
@@ -1572,6 +1578,166 @@ document.getElementById('report-plan').textContent = plan.name;
 }
 
 // ================= REPORTES =================
+// PDF de una página (carta) con los tres reportes del plan que se está viendo
+let repPdfLib = null;
+function repLoadPdf() {
+if (!repPdfLib) repPdfLib = new Promise((ok, fail) => {
+const tag = document.createElement('script');
+tag.src = 'https://cdn.jsdelivr.net/npm/jspdf@3.0.4/dist/jspdf.umd.min.js';
+tag.integrity = 'sha384-5D+9rOA7QhIVVlbglgjfeZ3vcuDz3a+TTrJbV3qiZqHpkTOTowdlTqQXF8E8pw/j';
+tag.crossOrigin = 'anonymous';
+tag.onload = () => ok(window.jspdf.jsPDF);
+tag.onerror = () => { repPdfLib = null; tag.remove(); fail(new Error('sin conexión')); };
+document.head.appendChild(tag);
+});
+return repPdfLib;
+}
+
+function repBuildPdf(JsPDF, plan) {
+const doc = new JsPDF({ unit: 'pt', format: 'letter' });
+const M = 40, W = 612 - M * 2, INK = '#111827', MUTE = '#6b7280', LINE = '#d1d5db', OK = '#0f9f7a', SOFT = '#cbd5e1';
+const text = (t, x, y, o = {}) => {
+doc.setFont('helvetica', o.bold ? 'bold' : 'normal').setFontSize(o.size || 9).setTextColor(o.color || INK);
+let v = String(t);
+if (o.max) while (v.length > 4 && doc.getTextWidth(v) > o.max) v = v.replace(/(\.\.\.)?.$/, '...').replace(/.\.\.\.$/, '...');
+doc.text(v, x, y, { align: o.align || 'left' });
+};
+const line = (x1, y1, x2, y2, c = LINE, w = 0.6, dash = []) => { doc.setDrawColor(c).setLineWidth(w).setLineDashPattern(dash, 0); doc.line(x1, y1, x2, y2); doc.setLineDashPattern([], 0); };
+const box = (x, y, w, h, c) => { if (w > 0 && h > 0) { doc.setFillColor(c); doc.rect(x, y, w, h, 'F'); } };
+const long = { day: 'numeric', month: 'long', year: 'numeric' };
+const dias = repDiasData(plan);
+const trained = Object.keys(plan.sessions).sort();
+const week = repState.week || (trained.length ? fxMonday(trained[trained.length - 1]) : fxMonday(fxToday()));
+const vol = repVolData(plan, week);
+const loads = plan.routines.map(r => ({ r, rows: repCargasRows(plan, r).filter(x => x.load) }));
+const all = loads.flatMap(l => l.rows), up = all.filter(x => x.diff > 0).length, down = all.filter(x => x.diff < 0).length;
+
+// Encabezado
+text('Plan de entrenamiento MAM', M, 54, { size: 20, bold: true });
+text(plan.name, M, 71, { size: 11, color: OK, bold: true });
+text(fxFmt(fxToday(), long), M + W, 54, { size: 9, color: MUTE, align: 'right' });
+text(`Usuario: ${userId || ''}`, M + W, 68, { size: 9, color: MUTE, align: 'right' });
+line(M, 82, M + W, 82, INK, 1.2);
+
+// Tres cifras
+const third = W / 3;
+[
+[dias.pct === null ? String(dias.got) : `${dias.pct}%`, 'Asistencia', dias.pct === null ? 'días registrados en el periodo' : `${dias.got} de ${dias.due} días esperados`],
+[`${vol.pct}%`, 'Volumen semanal', `${vol.tr} de ${vol.tp} series planeadas`],
+[String(up), up === 1 ? 'Ejercicio con más peso' : 'Ejercicios con más peso', `${down} con menos, contra su registro anterior`]
+].forEach(([n, t, d], i) => {
+const x = M + third * i;
+if (i) line(x - 10, 96, x - 10, 142);
+text(n, x, 122, { size: 28, bold: true });
+const nx = x + doc.getTextWidth(n) + 9;
+text(t, nx, 110, { size: 9.5, bold: true, max: x + third - 14 - nx });
+text(d, x, 139, { size: 8, color: MUTE, max: third - 18 });
+});
+
+// Asistencia
+let y = 172;
+text('Días trabajados', M, y, { size: 12, bold: true });
+text(`${fxFmt(dias.days[0].d)} - ${fxFmt(dias.end, long)}`, M + 100, y, { color: MUTE });
+const gx = M + 18, gw = W - 18, gy = y + 14, gh = 82, top = Math.max(dias.due, dias.got, 1), step = gw / 30;
+[...new Set([0, Math.round(top / 2), top])].forEach(t => { const ty = gy + gh - t / top * gh; line(gx, ty, gx + gw, ty, '#e5e7eb'); text(t, gx - 5, ty + 3, { size: 7.5, color: MUTE, align: 'right' }); });
+let a = 0, b = 0, pa = null, pb = null;
+dias.days.forEach((k, i) => {
+a += k.due; b += k.trained;
+const px = gx + step * (i + 0.5), qa = gy + gh - a / top * gh, qb = gy + gh - b / top * gh;
+if (pa) { line(pa[0], pa[1], px, qa, MUTE, 1.2, [3, 3]); line(pb[0], pb[1], px, qb, OK, 2); }
+pa = [px, qa]; pb = [px, qb];
+const cy = gy + gh + 7, cw = step - 3;
+if (k.trained) box(px - cw / 2, cy, cw, 10, OK);
+else if (k.other) box(px - cw / 2, cy, cw, 10, '#0e7490');
+else if (k.due) { doc.setDrawColor('#9ca3af').setLineWidth(0.8); doc.rect(px - cw / 2 + 0.4, cy + 0.4, cw - 0.8, 9.2, 'S'); }
+else box(px - cw / 2, cy, cw, 10, '#eef0f3');
+if (i % 5 === 0 || i === 29) text(Number(k.d.slice(8)), px, cy + 19, { size: 7, color: MUTE, align: 'center' });
+});
+y = gy + gh + 40;
+let lx = gx;
+const legend = (t, draw) => { draw(lx, y - 6); text(t, lx + 20, y, { size: 8, color: MUTE }); lx += 34 + doc.getTextWidth(t); };
+legend('Esperado', (x, q) => line(x, q + 3, x + 15, q + 3, MUTE, 1.2, [3, 3]));
+legend('Registrado', (x, q) => box(x + 4, q, 11, 7, OK));
+legend('Faltó', (x, q) => { doc.setDrawColor('#9ca3af').setLineWidth(0.8); doc.rect(x + 4, q, 11, 7, 'S'); });
+if (dias.other) legend(`Entrenó con ${plan.otherName}`, (x, q) => box(x + 4, q, 11, 7, '#0e7490'));
+
+// Volumen: semana y últimas cuatro semanas
+y += 28;
+text('Volumen, plan contra real', M, y, { size: 12, bold: true });
+text(`Semana ${fxFmt(week)} - ${fxFmt(vol.wk[6])}, en series`, M + 158, y, { color: MUTE });
+const top2 = y, lw = 192, bw = 136;
+vol.rows.forEach((r, i) => {
+const ry = y + 17 + i * 16;
+text(r.name, M, ry + 5, { size: 8, max: lw - 6 });
+box(M + lw, ry - 2, r.plan / vol.max * bw, 4, SOFT);
+box(M + lw, ry + 3, r.real / vol.max * bw, 4, OK);
+text(`${r.real} de ${r.plan}`, M + lw + bw + 8, ry + 5, { size: 8.5, bold: true });
+});
+const cx = M + 396, cw = (W - 396) / 4;
+text('Últimas 4 semanas', cx, top2 + 17, { size: 8.5, color: MUTE });
+[3, 2, 1, 0].forEach((n, i) => {
+const w = fxAdd(week, -7 * n), v = repVolData(plan, w), bh = 46, bx = cx + cw * i, by = top2 + 88;
+box(bx, by - bh, cw - 8, bh, '#eef0f3');
+box(bx, by - bh * v.pct / 100, cw - 8, bh * v.pct / 100, OK);
+text(`${v.pct}%`, bx + (cw - 8) / 2, by - bh - 4, { size: 8, bold: true, align: 'center' });
+text(fxFmt(w), bx + (cw - 8) / 2, by + 10, { size: 7, color: MUTE, align: 'center' });
+});
+y += 17 + Math.max(vol.rows.length, 5) * 16 + 20;
+
+// Cargas en dos columnas: se ajusta el renglón para que todo quepa en una hoja
+text('Últimas cargas', M, y, { size: 12, bold: true });
+text('Series recomendadas, último peso y cambio contra el registro anterior', M + 92, y, { color: MUTE });
+y += 8;
+const shown = loads.filter(l => l.rows.length);
+const total = shown.reduce((n, l) => n + l.rows.length + 1.5, 0), room = 738 - y;
+const cells = shown.map(l => l.rows.length + 1.5);
+let cut = shown.length, best = Infinity;
+for (let i = 1; i <= shown.length; i++) { const p = cells.slice(0, i).reduce((n, c) => n + c, 0), h = Math.max(p, total - p); if (h < best) { best = h; cut = i; } }
+const rh = Math.min(13, room / Math.max(best, 1)), fs = Math.min(8.5, rh * 0.78), col = (W - 22) / 2;
+[shown.slice(0, cut), shown.slice(cut)].forEach((part, c) => {
+const x = M + c * (col + 22);
+let ry = y;
+part.forEach(l => {
+ry += rh * 1.35;
+text(l.r.title, x, ry, { size: fs + 0.3, bold: true, max: col });
+line(x, ry + rh * 0.25, x + col, ry + rh * 0.25);
+ry += rh * 0.15;
+l.rows.forEach(q => {
+ry += rh;
+text(q.name, x, ry, { size: fs, max: col - 128 });
+text(q.label ? `${q.label} s.` : '', x + col - 104, ry, { size: fs, color: MUTE, align: 'right' });
+text([q.load, q.reps.replace(' reps', '')].filter(Boolean).join(' x '), x + col - 32, ry, { size: fs, bold: true, align: 'right' });
+if (q.diff) text(`${q.diff > 0 ? '+' : ''}${q.diff}`, x + col, ry, { size: fs, bold: true, color: q.diff > 0 ? OK : '#b45309', align: 'right' });
+});
+});
+});
+if (!shown.length) text('Todavía no hay pesos registrados en este plan.', M, y + 16, { color: MUTE });
+text('El volumen real cuenta todas las series recomendadas cuando de un ejercicio solo se registró un peso.', M, 762, { size: 7.5, color: MUTE });
+return doc;
+}
+
+async function repSavePdf() {
+const btn = document.getElementById('pdf-report-btn');
+btn.disabled = true;
+try {
+const JsPDF = await repLoadPdf();
+if (!repState.history) repState.history = await fetchHistoryRecords();
+const plan = isFuerzaActive() ? repFuerza() : repHiper();
+const doc = repBuildPdf(JsPDF, plan);
+const name = `Reporte MAM - ${plan.name} - ${fxToday()}.pdf`;
+const file = new File([doc.output('blob')], name, { type: 'application/pdf' });
+if (window.matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === 'AbortError') return; }
+}
+doc.save(name);
+showToast("PDF guardado en tus descargas");
+} catch (e) {
+showToast("No se pudo crear el PDF. Revisa tu conexión e intenta de nuevo");
+} finally {
+btn.disabled = false;
+}
+}
+
 const repState = { history: null, key: null, back: 0, week: null, text: '' };
 const repEsc = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Los primeros registros se guardaron como d/m/aaaa
@@ -1623,16 +1789,20 @@ otherDays: Object.keys(repHiper().sessions), otherName: 'Hipertrofia Athlean X'
 };
 }
 
+function repCargasRows(plan, r) {
+return r.items.map(x => {
+const h = plan.entries(x.id), cur = h[h.length - 1] || plan.current(x.id), prev = h[h.length - 2];
+const diff = prev && prev.weight && cur.weight ? Math.round((cur.weight - prev.weight) * 10) / 10 : null;
+return { ...x, load: repKg(cur), reps: cur.weight && cur.reps ? `${cur.reps} reps` : '', date: cur.date ? fxFmt(cur.date) : '', diff };
+});
+}
+
 // 1. Cargas: qué toca hacer y cuánto levantaste la última vez
 function repCargas(body, plan) {
 const days = Object.keys(plan.sessions).sort();
 const recent = days.length ? plan.sessions[days[days.length - 1]].slice(-1)[0].split('-')[0] : null;
 const r = plan.routines.find(x => x.key === (repState.key || recent)) || plan.routines[0];
-const rows = r.items.map(x => {
-const h = plan.entries(x.id), cur = h[h.length - 1] || plan.current(x.id), prev = h[h.length - 2];
-const diff = prev && prev.weight && cur.weight ? Math.round((cur.weight - prev.weight) * 10) / 10 : null;
-return { ...x, load: repKg(cur), reps: cur.weight && cur.reps ? `${cur.reps} reps` : '', date: cur.date ? fxFmt(cur.date) : '', diff };
-});
+const rows = repCargasRows(plan, r);
 const delta = (d) => d === null ? '' : d === 0 ? 'Igual' : `${d > 0 ? '+' : ''}${d} kg`;
 body.innerHTML = `<div class="rep-pills" role="group" aria-label="Rutina">${plan.routines.map(x => `<button type="button" data-key="${x.key}" aria-pressed="${x === r}">${x.key}</button>`).join('')}</div>
 <h4 class="rep-title">${repEsc(r.title)}</h4>
@@ -1642,8 +1812,7 @@ body.querySelectorAll('[data-key]').forEach(b => b.addEventListener('click', () 
 repState.text = [`${plan.name}: cargas`, r.title, '', ...rows.map(x => `${x.name}: ${x.label ? x.label + (x.label === '1' ? ' serie' : ' series') : 'sin series fijas'}, ${x.load ? 'último ' + [x.load, x.reps, x.date].filter(Boolean).join(', ') : 'sin registro'}${x.diff ? ` (${delta(x.diff)})` : ''}`)].join('\n');
 }
 
-// 2. Días trabajados: asistencia esperada y registrada en periodos de 30 días
-function repDias(body, plan) {
+function repDiasData(plan) {
 const today = fxToday(), end = fxAdd(today, -30 * repState.back);
 const days = Array.from({ length: 30 }, (_, i) => fxAdd(end, i - 29)).map(d => {
 const trained = !!plan.sessions[d];
@@ -1651,6 +1820,12 @@ return { d, trained, due: !!(plan.start && d >= plan.start && (d < today || trai
 });
 const due = days.filter(x => x.due).length, got = days.filter(x => x.trained).length, other = days.filter(x => x.other).length;
 const pct = due ? Math.min(100, Math.round(got / due * 100)) : null;
+return { today, end, days, due, got, other, pct };
+}
+
+// 2. Días trabajados: asistencia esperada y registrada en periodos de 30 días
+function repDias(body, plan) {
+const { today, end, days, due, got, other, pct } = repDiasData(plan);
 const W = Math.max(280, body.clientWidth - 6), L = 24, H = 170, step = (W - L) / 30, top = Math.max(due, got, 1);
 const y = (v) => H - 6 - v / top * (H - 24), x = (i) => L + step * (i + 0.5);
 let a = 0, b = 0;
@@ -1678,13 +1853,18 @@ body.querySelector('[data-last]')?.addEventListener('click', () => { repState.ba
 repState.text = [`${plan.name}: días trabajados`, range, '', pct === null ? `Días registrados: ${got}` : `Asistencia: ${pct}% (${got} de ${due} días esperados)`, '', ...log.map(k => `${fxFmt(k.d, { weekday: 'long', day: 'numeric', month: 'long' })}: ${[...new Set(plan.sessions[k.d].map(i => i.split('-')[0]))].join(', ')}, ${plan.sessions[k.d].length} ejercicio${plan.sessions[k.d].length === 1 ? '' : 's'}`)].join('\n');
 }
 
+function repVolData(plan, m) {
+const wk = Array.from({ length: 7 }, (_, i) => fxAdd(m, i));
+const rows = plan.groups.map(g => ({ name: g.name, plan: g.items.reduce((n, x) => n + x.series, 0), real: g.items.reduce((n, x) => { const d = wk.find(q => plan.sessions[q]?.includes(x.id)); return n + (d ? plan.done(x, d) : 0); }, 0) }));
+const max = Math.max(...rows.map(r => r.plan)), tp = rows.reduce((n, r) => n + r.plan, 0), tr = rows.reduce((n, r) => n + r.real, 0), pct = Math.round(tr / tp * 100);
+return { wk, rows, max, tp, tr, pct };
+}
+
 // 3. Volumen: series del plan y series hechas por semana
 function repVolumen(body, plan) {
 const now = fxMonday(fxToday()), all = Object.keys(plan.sessions).sort();
 if (!repState.week) repState.week = all.length ? fxMonday(all[all.length - 1]) : now;
-const m = repState.week, wk = Array.from({ length: 7 }, (_, i) => fxAdd(m, i));
-const rows = plan.groups.map(g => ({ name: g.name, plan: g.items.reduce((n, x) => n + x.series, 0), real: g.items.reduce((n, x) => { const d = wk.find(q => plan.sessions[q]?.includes(x.id)); return n + (d ? plan.done(x, d) : 0); }, 0) }));
-const max = Math.max(...rows.map(r => r.plan)), tp = rows.reduce((n, r) => n + r.plan, 0), tr = rows.reduce((n, r) => n + r.real, 0), pct = Math.round(tr / tp * 100);
+const m = repState.week, { wk, rows, max, tp, tr, pct } = repVolData(plan, m);
 const range = `${fxFmt(m)} - ${fxFmt(wk[6])}`;
 body.innerHTML = `<div class="rep-nav"><button type="button" data-go="-7">← Antes</button><strong>${m === now ? 'Esta semana' : 'Semana'}<small class="rep-plan">${range}</small></strong><button type="button" data-go="7" ${m >= now ? 'disabled' : ''}>Después →</button></div>
 <div class="rep-head"><span class="rep-big">${pct}%</span><p>del volumen planeado: <b>${tr}</b> de <b>${tp}</b> series.</p></div>
