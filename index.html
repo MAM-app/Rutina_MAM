@@ -126,7 +126,7 @@ border: 1px solid #39E7B3;
 
 /* --- PESTAÑAS DE PLANES --- */
 .view[hidden] { display: none; }
-.tab-bar { display: flex; gap: 4px; padding: 5px; background-color: rgba(17, 24, 39, 0.72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid #1f2937; border-radius: 999px; max-width: 640px; margin: 0 auto 1.5rem; position: sticky; top: 8px; z-index: 40; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+.tab-bar { display: flex; gap: 4px; padding: 5px; background-color: rgba(17, 24, 39, 0.72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid #1f2937; border-radius: 999px; max-width: 640px; margin: 0 auto 2.5rem; position: sticky; top: 64px; z-index: 40; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
 .tab-btn { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; border-radius: 999px; padding: 0.7rem 0.6rem; font-weight: 800; font-size: 0.85rem; line-height: 1.15; letter-spacing: 0.02em; color: #d1d5db; transition: background-color 0.2s, color 0.2s; }
 .tab-btn:hover { color: #ffffff; }
 .tab-btn.active { color: #111827; }
@@ -146,6 +146,51 @@ border: 1px solid #39E7B3;
 .fx-selected { outline: 3px solid #39E7B3; outline-offset: 1px; }
 .fx-block .exercise-item-container { padding: 12px 16px; }
 .fx-block-head { display: flex; justify-content: space-between; padding: 8px 16px; background-color: #1f2937; color: #39E7B3; font-weight: 700; font-size: 0.8rem; }
+
+/* --- ENCABEZADO QUE SE VUELVE CINTILLA --- */
+:root { --hero: 220px; }
+@media (min-width: 768px) { :root { --hero: 248px; } }
+.top-space { height: var(--hero); }
+.top-head { position: fixed; inset: 0 0 auto 0; height: var(--hero); z-index: 45; overflow: hidden; background-color: rgba(17, 24, 39, 0.92); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+.top-hero { position: absolute; inset: 0 0 auto 0; height: var(--hero); display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 26px; }
+.top-hero h1 { display: flex; flex-direction: column; align-items: center; font-weight: 800; color: #ffffff; line-height: 1; white-space: nowrap; }
+.top-a, .top-b { display: block; transform-origin: 0 0; }
+.top-a { font-size: clamp(1.35rem, 6.4vw, 2.75rem); }
+.top-b { font-size: clamp(4rem, 19vw, 6.5rem); color: #39E7B3; margin-top: 0.1em; }
+.top-sub { color: #9ca3af; font-size: 1rem; margin-top: 0.6rem; }
+.top-auth { position: absolute; top: 6px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; color: #ffffff; transition: background-color 0.15s; }
+.top-auth:hover { background-color: #374151; }
+.top-auth svg { width: 22px; height: 22px; }
+.top-auth .auth-out, .top-auth.is-in .auth-in { display: none; }
+.top-auth.is-in .auth-out { display: block; }
+.auth-dot { position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background-color: #facc15; box-shadow: 0 0 0 2px #111827; }
+.top-auth.is-in .auth-dot { background-color: #34d399; }
+.top-auth:focus-visible, .rail button:focus-visible, .rail summary:focus-visible { outline: 2px solid #a5f3fc; outline-offset: -2px; }
+
+/* --- CINTILLA LATERAL --- */
+.rail { max-height: 148px; position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 44; display: flex; align-items: stretch; border-radius: 12px 0 0 12px; overflow: hidden; background-color: rgba(17, 24, 39, 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+.rail-handle { width: 30px; min-height: 148px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #39E7B3; font-size: 0.72rem; font-weight: 800; }
+.rail-handle:hover, .rail.is-open .rail-handle { background-color: #39E7B3; color: #111827; }
+.rail-handle span { writing-mode: vertical-rl; transform: rotate(180deg); }
+.rail-handle svg { width: 17px; height: 17px; }
+.rail.is-open { max-height: 440px; }
+.rail-panel { width: 0; overflow: hidden; visibility: hidden; }
+.rail.is-open .rail-panel { width: 236px; visibility: visible; }
+.rail-inner { width: 236px; padding: 8px; }
+.rail summary { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 0.6rem; font-size: 0.9rem; font-weight: 700; color: #ffffff; cursor: pointer; list-style: none; border-radius: 8px; }
+.rail summary::-webkit-details-marker { display: none; }
+.rail summary svg { width: 18px; height: 18px; color: #9ca3af; }
+.rail details[open] summary svg { transform: rotate(180deg); }
+.rail details + details { border-top: 1px solid #374151; }
+.rail details button { display: block; width: 100%; padding: 0.65rem 0.6rem; margin-bottom: 4px; border-radius: 8px; background-color: #1f2937; color: #e5e7eb; font-size: 0.85rem; font-weight: 600; text-align: left; }
+.rail details button:hover { background-color: #374151; }
+.rail details p { padding: 0 0.6rem 0.6rem; color: #9ca3af; font-size: 0.78rem; line-height: 1.5; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+.rail { transition: max-height 0.3s cubic-bezier(0.2, 0.85, 0.25, 1); }
+.rail-panel { transition: width 0.3s cubic-bezier(0.2, 0.85, 0.25, 1), visibility 0.3s; }
+.rail summary svg { transition: transform 0.2s; }
+.rail details[open] > button { animation: fx-reveal 0.24s ease-out; }
+}
 
 /* --- RADIAL DE VIDEOS --- */
 .muscle-hex { display: block; width: 100%; max-width: 540px; margin: 0 auto; overflow: visible; }
@@ -177,12 +222,13 @@ border: 1px solid #39E7B3;
 .accordion-button[aria-expanded="true"] + div { animation: fx-reveal 0.28s ease-out; }
 .view-enter { animation: fx-enter 0.32s ease-out; }
 /* Cambio de pestaña: fundido con desenfoque; barra y encabezado se conservan */
-.sync-bar { view-transition-name: sync-bar; }
+.top-head { view-transition-name: plan-top; }
+.rail { view-transition-name: plan-rail; }
 .tab-bar { view-transition-name: plan-tabs; }
-.view:not([hidden]) > header { view-transition-name: plan-hero; }
 ::view-transition-group(plan-tabs) { z-index: 2; }
-::view-transition-old(sync-bar), ::view-transition-old(plan-tabs) { display: none; }
-::view-transition-new(sync-bar), ::view-transition-new(plan-tabs) { animation: none; }
+::view-transition-group(plan-top), ::view-transition-group(plan-rail) { z-index: 3; }
+::view-transition-old(plan-top), ::view-transition-old(plan-rail), ::view-transition-old(plan-tabs) { display: none; }
+::view-transition-new(plan-top), ::view-transition-new(plan-rail), ::view-transition-new(plan-tabs) { animation: none; }
 ::view-transition-group(*) { animation-duration: 0.36s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
 ::view-transition-old(root) { animation: fx-out 0.22s ease-in both; }
 ::view-transition-new(root) { animation: fx-enter 0.36s ease-out both; }
@@ -194,38 +240,37 @@ border: 1px solid #39E7B3;
 </head>
 <body class="p-4 md:p-8">
 
+<!-- ENCABEZADO: al bajar, el mismo título se reduce y queda en la cintilla superior -->
+<header class="top-head" id="top-head">
+<div class="top-hero">
+<h1 aria-label="Plan de entrenamiento MAM"><span class="top-a" aria-hidden="true">PLAN DE ENTRENAMIENTO</span><span class="top-b" aria-hidden="true">MAM</span></h1>
+<p class="top-sub" id="top-sub">Rutina PPL 6x (Pierna Primero)</p>
+</div>
+<button type="button" id="auth-action-btn" class="top-auth" aria-label="Iniciar sesión" title="Iniciar sesión"><span class="auth-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 17 5-5-5-5" /><path d="M15 12H3" /><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></svg></span><span class="auth-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg></span><span id="auth-status-dot" class="auth-dot"></span></button>
+</header>
+
+<!-- CINTILLA LATERAL: reportes y datos -->
+<aside class="rail" id="rail" aria-label="Reportes y datos">
+<button type="button" class="rail-handle" id="rail-handle" aria-expanded="false" aria-controls="rail-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg><span>REPORTES</span></button>
+<div class="rail-panel" id="rail-panel" inert><div class="rail-inner">
+<details name="rail" open>
+<summary>Reportes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+<button type="button" id="export-report-btn" data-report="cargas">Cargas por grupo</button>
+<button type="button" data-report="dias">Días trabajados</button>
+<button type="button" data-report="volumen">Volumen plan vs real</button>
+</details>
+<details name="rail">
+<summary>Cuenta y datos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+<p><span id="auth-status-badge">Modo Lectura (Invitado)</span><br>ID: <span id="user-id-display" class="select-all">Cargando...</span></p>
+<button type="button" id="copy-key-btn">Copiar ID</button>
+<button type="button" id="switch-key-btn">Cambiar ID</button>
+<button type="button" id="restore-history-btn" title="Restaurar datos desde la bitácora de historial">Reconstruir datos</button>
+</details>
+</div></div>
+</aside>
+
 <div class="container mx-auto max-w-7xl">
-
-<!-- BARRA DE SINCRONIZACIÓN, ESTADO DE SEGURIDAD Y USUARIO -->
-<div class="sync-bar mb-6 p-4 bg-card rounded-xl shadow-lg border border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
-<div class="flex flex-wrap items-center gap-3 text-sm">
-<span id="auth-status-dot" class="inline-block w-3 h-3 rounded-full bg-yellow-400 animate-pulse"></span>
-<span id="auth-status-badge" class="font-medium text-yellow-300 bg-gray-800 px-2.5 py-1 rounded-md text-xs border border-yellow-500/30">
-👁️ Modo Lectura (Invitado)
-</span>
-<span class="text-gray-400 text-xs hidden sm:inline">|</span>
-<span class="text-gray-300 text-xs font-medium">ID Usuario:</span>
-<span id="user-id-display" class="font-mono text-emerald-400 bg-gray-800 px-2 py-1 rounded text-xs select-all">Cargando...</span>
-</div>
-
-<div class="flex flex-wrap items-center gap-2">
-<button id="auth-action-btn" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-gray-950 font-bold text-xs rounded-lg transition flex items-center space-x-1 shadow">
-<span>🔐 Iniciar Sesión</span>
-</button>
-<button id="restore-history-btn" class="px-3 py-1.5 bg-amber-600/30 hover:bg-amber-600/50 text-amber-300 text-xs font-semibold rounded-lg transition border border-amber-500/40 flex items-center space-x-1" title="Restaurar datos desde la bitácora de historial">
-<span>🔄 Reconstruir Datos</span>
-</button>
-<button id="copy-key-btn" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-xs font-semibold rounded-lg transition text-gray-200 border border-gray-700 flex items-center space-x-1">
-<span>📋 Copiar ID</span>
-</button>
-<button id="switch-key-btn" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-xs font-semibold rounded-lg transition text-emerald-400 border border-emerald-500/30">
-🔑 Cambiar ID
-</button>
-<button id="export-report-btn" class="px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-semibold rounded-lg transition text-emerald-300 border border-emerald-500/50 flex items-center space-x-1">
-<span>📊 Reportes</span>
-</button>
-</div>
-</div>
+<div class="top-space"></div>
 
 <!-- PESTAÑAS -->
 <nav class="tab-bar" role="tablist" aria-label="Planes de entrenamiento" data-active="tab-hipertrofia">
@@ -235,15 +280,6 @@ border: 1px solid #39E7B3;
 </nav>
 
 <div id="view-hipertrofia" class="view" role="tabpanel" aria-labelledby="tab-hipertrofia">
-<header class="text-center mb-12 p-6 bg-card rounded-xl shadow-lg">
-<h1 class="text-4xl md:text-5xl font-extrabold text-white mb-2">
-Plan de Entrenamiento MAM & Recursos
-</h1>
-<p class="text-xl text-gray-400 max-w-3xl mx-auto">
-Rutina PPL 6x (Pierna Primero) - Análisis, registro de cargas, calendario y reportes.
-</p>
-</header>
-
 <!-- SECCIÓN 1: INFOGRAFÍA DE ENLACES Y MÚSICA -->
 <section id="links" class="mb-16">
 <h2 class="text-3xl font-bold text-center primary-color mb-8">Enlaces de Apoyo Rápido</h2>
@@ -384,11 +420,6 @@ Hoy/Mes
 
 <!-- PESTAÑA 2: FUERZA Y RESISTENCIA -->
 <div id="view-fuerza" class="view" role="tabpanel" aria-labelledby="tab-fuerza" hidden>
-<header class="text-center mb-12 p-6 bg-card rounded-xl shadow-lg">
-<h1 class="text-4xl md:text-5xl font-extrabold text-white mb-2">Fuerza y Resistencia</h1>
-<p class="text-xl text-gray-400 max-w-3xl mx-auto">Rutina semanal de mi coach: biseries, triseries y cardio.</p>
-</header>
-
 <section class="mb-16">
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
 <div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-[#39E7B3]">
@@ -703,32 +734,29 @@ if (el) el.textContent = userId || 'MaxArechiga';
 }
 
 function updateAuthStatusUI(user) {
-const statusDot = document.getElementById('auth-status-dot');
 const statusBadge = document.getElementById('auth-status-badge');
 const authActionBtn = document.getElementById('auth-action-btn');
 
 if ((user && !user.isAnonymous) || isDemoAdmin) {
 isAdminLoggedIn = true;
 const emailStr = isDemoAdmin ? 'admin.demo@mam-gym.app (Demo)' : (user ? user.email : 'Admin');
-if (statusDot) statusDot.className = "inline-block w-3 h-3 rounded-full bg-emerald-400 animate-pulse";
 if (statusBadge) {
-statusBadge.className = "font-medium text-emerald-300 bg-emerald-950/80 px-2.5 py-1 rounded-md text-xs border border-emerald-500/40";
-statusBadge.textContent = `🟢 Modo Edición (${emailStr})`;
+statusBadge.textContent = `Modo Edición (${emailStr})`;
 }
 if (authActionBtn) {
-authActionBtn.innerHTML = `<span>🚪 Cerrar Sesión</span>`;
-authActionBtn.className = "px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-red-400 border border-red-500/30 text-xs font-bold rounded-lg transition shadow";
+authActionBtn.classList.add('is-in');
+authActionBtn.title = 'Cerrar sesión';
+authActionBtn.setAttribute('aria-label', 'Cerrar sesión');
 }
 } else {
 isAdminLoggedIn = false;
-if (statusDot) statusDot.className = "inline-block w-3 h-3 rounded-full bg-yellow-400 animate-pulse";
 if (statusBadge) {
-statusBadge.className = "font-medium text-yellow-300 bg-gray-800 px-2.5 py-1 rounded-md text-xs border border-yellow-500/30";
-statusBadge.textContent = "👁️ Modo Lectura (Invitado)";
+statusBadge.textContent = "Modo Lectura (Invitado)";
 }
 if (authActionBtn) {
-authActionBtn.innerHTML = `<span>🔐 Iniciar Sesión</span>`;
-authActionBtn.className = "px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-gray-950 font-bold text-xs rounded-lg transition flex items-center space-x-1 shadow";
+authActionBtn.classList.remove('is-in');
+authActionBtn.title = 'Iniciar sesión';
+authActionBtn.setAttribute('aria-label', 'Iniciar sesión');
 }
 }
 }
@@ -1240,6 +1268,7 @@ restoreFromHistory();
 if (authActionBtn) {
 authActionBtn.addEventListener('click', async () => {
 if (isAdminLoggedIn) {
+if (!window.confirm('¿Cerrar sesión? No podrás registrar hasta volver a entrar.')) return;
 try {
 isDemoAdmin = false;
 if (auth && auth.currentUser && !auth.currentUser.isAnonymous) {
@@ -1385,7 +1414,6 @@ loginErrorMsg.classList.remove('hidden');
 function setupSyncAndReportModals() {
 const copyKeyBtn = document.getElementById('copy-key-btn');
 const switchKeyBtn = document.getElementById('switch-key-btn');
-const exportReportBtn = document.getElementById('export-report-btn');
 const keyModal = document.getElementById('key-modal');
 const cancelKeyBtn = document.getElementById('cancel-key-btn');
 const saveKeyBtn = document.getElementById('save-key-btn');
@@ -1435,12 +1463,10 @@ showToast("ID actualizado correctamente");
 });
 }
 
-if (exportReportBtn) {
-exportReportBtn.addEventListener('click', async () => {
-setReportTab('cargas');
+document.querySelectorAll('[data-report]').forEach(btn => btn.addEventListener('click', () => {
+setReportTab(btn.dataset.report);
 if (reportModal) reportModal.classList.remove('hidden');
-});
-}
+}));
 
 if (closeReportBtn) {
 closeReportBtn.addEventListener('click', () => {
@@ -1909,7 +1935,7 @@ btn.nextElementSibling.classList.toggle('hidden', !open);
 function openFuerza(key) {
 const btn = document.getElementById(`fx-btn-${key}`);
 toggleFuerza(btn, true);
-const y = btn.getBoundingClientRect().top + window.scrollY - document.querySelector('.tab-bar').offsetHeight - 24;
+const y = btn.getBoundingClientRect().top + window.scrollY - document.querySelector('.tab-bar').offsetHeight - 80;
 window.scrollTo({ top: y, behavior: 'smooth' });
 }
 
@@ -2024,10 +2050,68 @@ Promise.all(mine.map(a => a.finished)).then(() => { if (running === mine) stop()
 });
 }
 
+// Encabezado: el título viaja con el scroll hasta su lugar en la cintilla
+const topHead = { range: 1, paint() {} };
+function setupTopHead() {
+const head = document.getElementById('top-head');
+const a = head.querySelector('.top-a'), b = head.querySelector('.top-b'), sub = head.querySelector('.top-sub');
+const RIBBON = 56;
+let full = 0, spots = [], last = -1;
+const measure = () => {
+full = head.querySelector('.top-hero').offsetHeight;
+topHead.range = full - RIBBON;
+const size = window.innerWidth < 768 ? 15 : 19;
+const left = window.innerWidth < 768 ? 16 : 32;
+let x = left;
+spots = [a, b].map(el => {
+let px = 0, py = 0;
+for (let n = el; n && n !== head; n = n.offsetParent) { px += n.offsetLeft; py += n.offsetTop; }
+const k = size / parseFloat(getComputedStyle(el).fontSize);
+const spot = { el, dx: x - px, dy: (RIBBON - el.offsetHeight * k) / 2 - py, k };
+x += el.offsetWidth * k + size * 0.35;
+return spot;
+});
+last = -1;
+topHead.paint();
+};
+topHead.paint = () => {
+const y = Math.min(Math.max(window.scrollY, 0), topHead.range);
+if (y === last) return;
+last = y;
+const p = y / topHead.range;
+head.style.height = `${full - y}px`;
+spots.forEach((s, i) => {
+// MAM se encoge y se acomoda a un lado antes de subir, para no encimarse con la primera línea
+const side = 1 - (1 - p) ** (i ? 3 : 2.2), rise = i ? p ** 2.2 : p;
+s.el.style.transform = `translate(${s.dx * side}px, ${s.dy * rise}px) scale(${1 + (s.k - 1) * side})`;
+});
+sub.style.opacity = Math.max(0, 1 - p * 2.5);
+};
+let frame = 0;
+window.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(topHead.paint); }, { passive: true });
+window.addEventListener('resize', measure);
+if (document.fonts) document.fonts.ready.then(measure);
+measure();
+}
+
+function setupRail() {
+const rail = document.getElementById('rail'), handle = document.getElementById('rail-handle'), panel = document.getElementById('rail-panel');
+const set = (open) => {
+rail.classList.toggle('is-open', open);
+handle.setAttribute('aria-expanded', String(open));
+panel.inert = !open;
+};
+handle.addEventListener('click', () => set(!rail.classList.contains('is-open')));
+panel.addEventListener('click', (e) => { if (e.target.closest('button')) setTimeout(() => set(false), 0); });
+document.addEventListener('click', (e) => { if (!rail.contains(e.target)) set(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rail.classList.contains('is-open')) { set(false); handle.focus(); } });
+}
+
 function setupPlanTabs() {
 const tabs = Array.from(document.querySelectorAll('.tab-btn'));
 const show = (id) => {
 document.querySelector('.tab-bar').dataset.active = id;
+document.getElementById('top-sub').textContent = id === 'tab-fuerza' ? 'Rutina semanal de mi coach' : 'Rutina PPL 6x (Pierna Primero)';
 tabs.forEach(t => {
 const on = t.id === id;
 t.classList.toggle('active', on);
@@ -2037,7 +2121,7 @@ document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
 };
 tabs.forEach(t => t.addEventListener('click', () => {
 if (t.classList.contains('active')) return;
-const change = () => { show(t.id); window.scrollTo({ top: 0, behavior: 'instant' }); };
+const change = () => { show(t.id); window.scrollTo({ top: Math.min(window.scrollY, topHead.range), behavior: 'instant' }); topHead.paint(); };
 if (document.startViewTransition && !fxCalm()) {
 const vt = document.startViewTransition(change);
 [vt.ready, vt.finished].forEach(p => p.catch(() => {}));
@@ -2085,6 +2169,8 @@ initCalendar();
 setupCalendarInteractions();
 initAccordion();
 initFuerza();
+setupTopHead();
+setupRail();
 setupPlanTabs();
 setupSharedModals();
 setupMagnify(document.getElementById('calendar-grid-content'));
