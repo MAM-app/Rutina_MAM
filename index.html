@@ -147,6 +147,46 @@ border: 1px solid #39E7B3;
 .fx-block .exercise-item-container { padding: 12px 16px; }
 .fx-block-head { display: flex; justify-content: space-between; padding: 8px 16px; background-color: #1f2937; color: #39E7B3; font-weight: 700; font-size: 0.8rem; }
 
+/* --- REPORTES --- */
+.rep-plan { display: block; font-size: 0.85rem; font-weight: 500; color: #9ca3af; }
+.rep-body { flex: 1; min-height: 0; overflow-y: auto; margin-bottom: 1rem; padding-right: 4px; color: #e5e7eb; outline-offset: 4px; }
+.rep-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; }
+.rep-pills button { flex: 1 0 auto; min-width: 46px; padding: 0.5rem 0.75rem; border-radius: 999px; background-color: #1f2937; color: #d1d5db; font-size: 0.85rem; font-weight: 700; }
+.rep-pills button[aria-pressed="true"] { background-color: #39E7B3; color: #111827; }
+.rep-title { font-size: 1.05rem; font-weight: 700; color: #ffffff; margin: 4px 0 8px; }
+.rep-table { width: 100%; border-collapse: collapse; }
+.rep-table th { position: sticky; top: 0; background-color: #111827; padding: 6px 8px; text-align: right; font-size: 0.78rem; font-weight: 600; color: #9ca3af; border-bottom: 1px solid #374151; }
+.rep-table td { padding: 10px 8px; text-align: right; vertical-align: top; border-bottom: 1px solid #1f2937; font-variant-numeric: tabular-nums; }
+.rep-table th:first-child, .rep-table td:first-child { text-align: left; padding-left: 0; }
+.rep-table small { display: block; color: #9ca3af; font-size: 0.78rem; line-height: 1.35; font-weight: 400; }
+.rep-ex { font-size: 0.92rem; font-weight: 600; line-height: 1.3; }
+.rep-num { font-size: 1.05rem; font-weight: 700; color: #ffffff; white-space: nowrap; }
+.rep-table td:last-child small { white-space: nowrap; }
+.rep-table small.rep-up { color: #39E7B3; font-weight: 700; } .rep-table small.rep-down { color: #fbbf24; font-weight: 700; }
+.rep-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.rep-nav button { padding: 0.5rem 0.8rem; border-radius: 8px; background-color: #1f2937; border: 1px solid #374151; font-size: 0.8rem; font-weight: 600; }
+.rep-nav button:disabled { opacity: 0.35; }
+.rep-nav strong { font-size: 0.9rem; text-align: center; }
+.rep-head { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 12px; }
+.rep-big { font-size: 3.4rem; line-height: 0.9; font-weight: 800; color: #39E7B3; }
+.rep-head p { color: #d1d5db; font-size: 0.95rem; line-height: 1.35; }
+.rep-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0; color: #d1d5db; font-size: 0.82rem; }
+.rep-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.rep-legend i { width: 13px; height: 13px; border-radius: 3px; }
+.rep-body svg { display: block; width: 100%; }
+.rep-body svg text { fill: #9ca3af; font-size: 12px; }
+.rep-note { color: #9ca3af; font-size: 0.82rem; line-height: 1.5; margin-top: 12px; }
+.rep-link { color: #39E7B3; font-weight: 600; text-decoration: underline; }
+.rep-log { margin-top: 16px; border-top: 1px solid #374151; }
+.rep-log li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #1f2937; font-size: 0.88rem; }
+.rep-log li span:last-child { color: #9ca3af; text-align: right; }
+.rep-bars > div { margin-bottom: 16px; }
+.rep-bars h4 { display: flex; justify-content: space-between; gap: 10px; font-size: 0.95rem; font-weight: 600; margin-bottom: 5px; }
+.rep-bars h4 span { color: #9ca3af; font-weight: 500; white-space: nowrap; }
+.rep-bars h4 b { color: #ffffff; }
+.rep-bar { height: 11px; border-radius: 3px; margin-bottom: 3px; }
+.rep-c-plan { background-color: #4b5563; } .rep-c-real { background-color: #39E7B3; } .rep-c-otro { background-color: #0e7490; } .rep-c-falta { box-shadow: inset 0 0 0 1.5px #6b7280; }
+
 /* --- ENCABEZADO QUE SE VUELVE CINTILLA --- */
 :root { --hero: 220px; }
 @media (min-width: 768px) { :root { --hero: 248px; } }
@@ -255,9 +295,9 @@ border: 1px solid #39E7B3;
 <div class="rail-panel" id="rail-panel" inert><div class="rail-inner">
 <details name="rail" open>
 <summary>Reportes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
-<button type="button" id="export-report-btn" data-report="cargas">Cargas por grupo</button>
+<button type="button" id="export-report-btn" data-report="cargas">Cargas</button>
 <button type="button" data-report="dias">Días trabajados</button>
-<button type="button" data-report="volumen">Volumen plan vs real</button>
+<button type="button" data-report="volumen">Volumen</button>
 </details>
 <details name="rail">
 <summary>Cuenta y datos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
@@ -620,36 +660,32 @@ Restablecer al patrón
 
 <!-- MODAL DE REPORTES -->
 <div id="report-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-<div class="bg-card border border-gray-800 rounded-2xl max-w-3xl w-full p-6 shadow-2xl max-h-[90vh] flex flex-col">
+<div class="bg-card border border-gray-800 rounded-2xl max-w-3xl w-full p-4 md:p-6 shadow-2xl h-[88vh] flex flex-col">
 <div class="flex justify-between items-center mb-4">
 <h3 class="text-xl font-bold text-white flex items-center space-x-2">
-<span>📊</span> <span>Reportes para Fisio &amp; Nutrióloga</span>
+<span>Reportes <span id="report-plan" class="rep-plan"></span></span>
 </h3>
 <button id="close-report-btn" class="text-gray-400 hover:text-white text-xl">✕</button>
 </div>
 
 <!-- Pestañas de Selección de Reporte -->
 <div class="flex flex-wrap gap-2 mb-4 bg-gray-900 p-1.5 rounded-xl border border-gray-800">
-<button id="tab-report-cargas" class="report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg bg-emerald-500 text-gray-900 transition">
-🏋️ 1. Cargas por Grupo
+<button id="tab-report-cargas" class="report-tab-btn flex-1 px-2 py-2.5 text-sm font-bold rounded-lg bg-emerald-500 text-gray-900 transition">
+Cargas
 </button>
-<button id="tab-report-dias" class="report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg bg-gray-800 text-gray-300 hover:text-white transition">
-📅 2. Días Trabajados
+<button id="tab-report-dias" class="report-tab-btn flex-1 px-2 py-2.5 text-sm font-bold rounded-lg bg-gray-800 text-gray-300 hover:text-white transition">
+Días
 </button>
-<button id="tab-report-volumen" class="report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg bg-gray-800 text-gray-300 hover:text-white transition">
-📈 3. Volumen Plan vs Real
+<button id="tab-report-volumen" class="report-tab-btn flex-1 px-2 py-2.5 text-sm font-bold rounded-lg bg-gray-800 text-gray-300 hover:text-white transition">
+Volumen
 </button>
 </div>
 
-<p id="report-description" class="text-xs text-gray-400 mb-3">
-Desglose de cargas máximas registradas por grupo muscular (P1/P2 Pierna-Hombro, H1/H2 Halón, E1/E2 Empuje).
-</p>
-
-<textarea id="report-text-area" readonly class="w-full flex-grow bg-gray-800 border border-gray-700 text-emerald-300 rounded-lg p-4 font-mono text-xs focus:outline-none resize-none mb-4 min-h-[260px]"></textarea>
+<div id="report-body" class="rep-body" tabindex="0"></div>
 
 <div class="flex justify-end space-x-3">
 <button id="copy-report-text-btn" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold text-sm rounded-lg transition">
-📋 Copiar Reporte Activo
+Copiar como texto
 </button>
 </div>
 </div>
@@ -1464,8 +1500,12 @@ showToast("ID actualizado correctamente");
 }
 
 document.querySelectorAll('[data-report]').forEach(btn => btn.addEventListener('click', () => {
-setReportTab(btn.dataset.report);
+repState.history = null;
+repState.key = null;
+repState.back = 0;
+repState.week = null;
 if (reportModal) reportModal.classList.remove('hidden');
+setReportTab(btn.dataset.report);
 }));
 
 if (closeReportBtn) {
@@ -1479,12 +1519,12 @@ if (tabDias) tabDias.addEventListener('click', () => setReportTab('dias'));
 if (tabVolumen) tabVolumen.addEventListener('click', () => setReportTab('volumen'));
 
 if (copyReportTextBtn) {
-copyReportTextBtn.addEventListener('click', () => {
-const reportTextArea = document.getElementById('report-text-area');
-if (reportTextArea) {
-reportTextArea.select();
-document.execCommand('copy');
-showToast("Reporte copiado al portapapeles");
+copyReportTextBtn.addEventListener('click', async () => {
+try {
+await navigator.clipboard.writeText(repState.text);
+showToast("Reporte copiado");
+} catch (e) {
+showToast("No se pudo copiar el reporte");
 }
 });
 }
@@ -1513,189 +1553,146 @@ activeReportType = type;
 const tabCargas = document.getElementById('tab-report-cargas');
 const tabDias = document.getElementById('tab-report-dias');
 const tabVolumen = document.getElementById('tab-report-volumen');
-const desc = document.getElementById('report-description');
-
 const activeClass = "bg-emerald-500 text-gray-900";
 const inactiveClass = "bg-gray-800 text-gray-300 hover:text-white";
 
-if (tabCargas) tabCargas.className = `report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg transition ${type === 'cargas' ? activeClass : inactiveClass}`;
-if (tabDias) tabDias.className = `report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg transition ${type === 'dias' ? activeClass : inactiveClass}`;
-if (tabVolumen) tabVolumen.className = `report-tab-btn flex-1 min-w-[140px] px-3 py-2 text-xs font-bold rounded-lg transition ${type === 'volumen' ? activeClass : inactiveClass}`;
+if (tabCargas) tabCargas.className = `report-tab-btn flex-1 px-2 py-2.5 text-sm font-bold rounded-lg transition ${type === 'cargas' ? activeClass : inactiveClass}`;
+if (tabDias) tabDias.className = `report-tab-btn flex-1 px-2 py-2.5 text-sm font-bold rounded-lg transition ${type === 'dias' ? activeClass : inactiveClass}`;
+if (tabVolumen) tabVolumen.className = `report-tab-btn flex-1 px-2 py-2.5 text-sm font-bold rounded-lg transition ${type === 'volumen' ? activeClass : inactiveClass}`;
 
-if (isFuerzaActive()) {
-generateFuerzaReport(type);
-return;
+const body = document.getElementById('report-body');
+if (!repState.history) {
+body.innerHTML = '<p class="rep-note">Cargando tus registros...</p>';
+repState.history = await fetchHistoryRecords();
+if (activeReportType !== type) return;
+}
+const plan = isFuerzaActive() ? repFuerza() : repHiper();
+document.getElementById('report-plan').textContent = plan.name;
+({ cargas: repCargas, dias: repDias, volumen: repVolumen })[type](body, plan);
 }
 
-const historyRecords = await fetchHistoryRecords();
+// ================= REPORTES =================
+const repState = { history: null, key: null, back: 0, week: null, text: '' };
+const repEsc = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Los primeros registros se guardaron como d/m/aaaa
+const repDate = (d) => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d || ''); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : d; };
+const repKg = (h) => h.weight ? `${h.weight} kg` : h.reps ? `${h.reps} reps` : '';
 
-if (type === 'cargas') {
-if (desc) desc.textContent = "Últimas cargas y repeticiones máximas registradas por cada grupo de entrenamiento.";
-generateReportCargas();
-} else if (type === 'dias') {
-if (desc) desc.textContent = "Conteo de días trabajados efectivamente y bitácora de asistencia.";
-generateReportDias(historyRecords);
-} else if (type === 'volumen') {
-if (desc) desc.textContent = "Comparativa de Volumen Esperado (Series/Repeticiones planificadas) vs. Volumen Real completado.";
-generateReportVolumen(historyRecords);
-}
-}
-
-function generateReportCargas() {
-const reportTextArea = document.getElementById('report-text-area');
-if (!reportTextArea) return;
-
-let lines = [];
-lines.push("=================================================");
-lines.push(" REPORTE 1: ÚLTIMAS CARGAS POR GRUPO (PPL)");
-lines.push("=================================================");
-lines.push(`Usuario: ${userId || 'MaxArechiga'}`);
-lines.push(`Fecha de Emisión: ${new Date().toLocaleDateString('es-ES')} ${new Date().toLocaleTimeString('es-ES')}`);
-lines.push("");
-
-const groups = [
-{ name: "🦵 PIERNA Y HOMBRO (P1 / P2)", keys: ['P1', 'P2'] },
-{ name: "💪 HALÓN - ESPALDA Y BÍCEPS (H1 / H2)", keys: ['H1', 'H2'] },
-{ name: "🏋️ EMPUJE - PECHO Y TRÍCEPS (E1 / E2)", keys: ['E1', 'E2'] }
-];
-
-groups.forEach(group => {
-lines.push(`-------------------------------------------------`);
-lines.push(group.name);
-lines.push(`-------------------------------------------------`);
-
-group.keys.forEach(key => {
-const routine = routineData[key];
-if (!routine) return;
-lines.push(` 📌 ${routine.title}`);
-
-routine.exercises.forEach((ex, i) => {
-const id = `${key}-${i}`;
-const log = exerciseLogs[id];
-const isDone = completedExerciseIds.has(id);
-
-const weightStr = (log && log.weight) ? `${log.weight} kg` : 'Sin peso registrado';
-const repsStr = (log && log.reps) ? `${log.reps} reps` : 'Sin reps';
-const statusStr = isDone ? '[COMPLETADO]' : '[EN PROCESO]';
-
-lines.push(` • ${ex}`);
-lines.push(` ➔ Carga Actual: ${weightStr} | Reps: ${repsStr} ${statusStr}`);
+function repHiper() {
+const last = {}; // último registro de cada ejercicio por fecha
+(repState.history || []).forEach(r => {
+const d = repDate(r.date);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '') || !r.exerciseId) return;
+const k = `${d}|${r.exerciseId}`;
+if (!last[k] || (r.timestamp || 0) >= (last[k].timestamp || 0)) last[k] = { ...r, date: d };
 });
-lines.push("");
+const sessions = {}, entries = {};
+Object.values(last).sort((a, b) => a.date < b.date ? -1 : 1).forEach(r => {
+if (!r.isCompleted && !r.weight && !r.reps) return;
+(sessions[r.date] = sessions[r.date] || []).push(r.exerciseId);
+if (r.weight || r.reps) (entries[r.exerciseId] = entries[r.exerciseId] || []).push({ date: r.date, weight: r.weight, reps: r.reps });
 });
-});
-
-lines.push("=================================================");
-reportTextArea.value = lines.join("\n");
-}
-
-function generateReportDias(historyRecords) {
-const reportTextArea = document.getElementById('report-text-area');
-if (!reportTextArea) return;
-
-let lines = [];
-lines.push("=================================================");
-lines.push(" REPORTE 2: DÍAS EFECTIVAMENTE TRABAJADOS");
-lines.push("=================================================");
-lines.push(`Usuario: ${userId || 'MaxArechiga'}`);
-lines.push(`Fecha de Emisión: ${new Date().toLocaleDateString('es-ES')}`);
-lines.push("");
-
-const dateMap = {};
-
-historyRecords.forEach(rec => {
-const dateKey = rec.date || 'Sin Fecha';
-if (!dateMap[dateKey]) {
-dateMap[dateKey] = {
-count: 0,
-exercises: new Set(),
-routines: new Set()
+const routines = ['P1', 'H1', 'E1', 'P2', 'H2', 'E2'].map(key => ({ key, title: routineData[key].title.replace(/^Día \d+: /, '').replace(/ \(\w+\) - /, ': '), items: routineData[key].exercises.map((t, i) => {
+const [, group, rest] = /^([^:]+): (.*)$/.exec(t);
+const m = /^(.*) \(([^()]*)\)$/.exec(rest) || [null, rest, ''];
+const n = /(\d+)(?:-(\d+))?\s*(?:x|series?)/i.exec(m[2]);
+return { id: `${key}-${i}`, group: group.split(' & ')[0], name: m[1], rx: m[2].replace(/^\d+(-\d+)?\s*(x\s*|series?$)/i, '').replace(/^(\d+(?:-\d+)?)(?=$| (?!reps))/i, '$1 reps'), label: n ? n[0].replace(/\s*(x|series?)$/i, '') : '', series: n ? Number(n[2] || n[1]) : 0 };
+}) }));
+const cycle = ['P1', 'H1', 'E1', 'R', 'P2', 'H2', 'E2', 'R'];
+const dates = Object.keys(sessions).sort();
+return {
+name: 'Hipertrofia Athlean X', routines, sessions, start: dates[0],
+entries: (id) => entries[id] || [], current: (id) => exerciseLogs[id] || {},
+expected: (d) => { const n = Math.round((new Date(d) - new Date(calendarStartDate)) / 864e5); const k = calendarSelections[d] || cycle[((n % 8) + 8) % 8]; return k === 'R' ? null : k; },
+groups: ['Pierna', 'Hombro', 'Espalda', 'Bíceps', 'Pecho', 'Tríceps'].map(g => ({ name: g, items: routines.flatMap(r => r.items).filter(x => x.group === g) })),
+done: (x) => x.series,
+otherDays: fxTrained(), otherName: 'Fuerza y Resistencia'
 };
 }
-dateMap[dateKey].count++;
-if (rec.exerciseName) dateMap[dateKey].exercises.add(rec.exerciseName);
-if (rec.routineKey) dateMap[dateKey].routines.add(rec.routineKey);
-});
 
-const uniqueDays = Object.keys(dateMap);
-lines.push(`📊 RESUMEN DE ASISTENCIA:`);
-lines.push(` • Total de días activos registrados: ${uniqueDays.length} día(s)`);
-lines.push(` • Total de interacciones con ejercicios: ${historyRecords.length}`);
-lines.push(` • Ejercicios marcados actualmente como completos: ${completedExerciseIds.size}`);
-lines.push("");
-lines.push(`📅 HISTORIAL DETALLADO POR FECHA DE ENTRENAMIENTO:`);
-
-if (uniqueDays.length === 0) {
-lines.push(" (Aún no hay días registrados. Ingresa tus pesos y haz clic en 💾 para registrar tus días de entrenamiento).");
-} else {
-uniqueDays.forEach(date => {
-const info = dateMap[date];
-const routinesStr = Array.from(info.routines).join(", ") || 'Rutina';
-lines.push(` 🗓️ ${date} [Rutinas: ${routinesStr}]`);
-lines.push(` - Ejercicios trabajados: ${info.exercises.size}`);
-lines.push(` - Registros de carga realizados: ${info.count}`);
-});
-}
-
-lines.push("");
-lines.push("=================================================");
-reportTextArea.value = lines.join("\n");
-}
-
-function generateReportVolumen(historyRecords) {
-const reportTextArea = document.getElementById('report-text-area');
-if (!reportTextArea) return;
-
-let lines = [];
-lines.push("=================================================");
-lines.push(" REPORTE 3: VOLUMEN ESPERADO VS DESARROLLADO");
-lines.push("=================================================");
-lines.push(`Usuario: ${userId || 'MaxArechiga'}`);
-lines.push(`Fecha: ${new Date().toLocaleDateString('es-ES')}`);
-lines.push("");
-
-const targetVolume = {
-'Pecho': 21,
-'Tríceps': 20,
-'Espalda': 22,
-'Bíceps': 18,
-'Hombro': 18,
-'Pierna': 31
+function repFuerza() {
+const routines = Object.entries(fuerzaData).map(([key, r]) => ({ key, title: `${r.dia}: ${r.title}`, items: fxExercises(key).map(([name, rx], i) => ({ id: `${key}-${i}`, name, rx: rx.replace(/^\d+ series?(: | x )/, ''), label: /^\d+/.exec(rx)[0], series: parseInt(rx, 10) })) }));
+return {
+name: 'Fuerza y Resistencia', routines, start: '2026-11-30', // primera semana del plan actual del coach
+sessions: Object.fromEntries(fxTrained().map(d => [d, fuerzaState.sessions[d]])),
+entries: fxEntries, current: (id) => fuerzaState.logs[id] || {},
+expected: (d) => Object.keys(fuerzaData).find(k => fuerzaData[k].dow === (new Date(d + 'T12:00:00Z').getUTCDay() + 6) % 7) || null,
+groups: routines.map(r => ({ name: r.title, items: r.items })),
+done: (x, d) => { const s = fuerzaState.history[d]?.[x.id]?.sets; return s ? Math.min(x.series, s.split(', ').length) : x.series; },
+otherDays: Object.keys(repHiper().sessions), otherName: 'Hipertrofia Athlean X'
 };
+}
 
-let totalCompletedExercises = completedExerciseIds.size;
-let totalRepsDone = 0;
-let totalWeightLiftedKg = 0;
-
-Object.keys(exerciseLogs).forEach(id => {
-const log = exerciseLogs[id];
-const reps = parseInt(log.reps || 0, 10);
-const weight = parseFloat(log.weight || 0);
-
-if (!isNaN(reps)) totalRepsDone += reps;
-if (!isNaN(reps) && !isNaN(weight)) totalWeightLiftedKg += (reps * weight);
+// 1. Cargas: qué toca hacer y cuánto levantaste la última vez
+function repCargas(body, plan) {
+const days = Object.keys(plan.sessions).sort();
+const recent = days.length ? plan.sessions[days[days.length - 1]].slice(-1)[0].split('-')[0] : null;
+const r = plan.routines.find(x => x.key === (repState.key || recent)) || plan.routines[0];
+const rows = r.items.map(x => {
+const h = plan.entries(x.id), cur = h[h.length - 1] || plan.current(x.id), prev = h[h.length - 2];
+const diff = prev && prev.weight && cur.weight ? Math.round((cur.weight - prev.weight) * 10) / 10 : null;
+return { ...x, load: repKg(cur), reps: cur.weight && cur.reps ? `${cur.reps} reps` : '', date: cur.date ? fxFmt(cur.date) : '', diff };
 });
+const delta = (d) => d === null ? '' : d === 0 ? 'Igual' : `${d > 0 ? '+' : ''}${d} kg`;
+body.innerHTML = `<div class="rep-pills" role="group" aria-label="Rutina">${plan.routines.map(x => `<button type="button" data-key="${x.key}" aria-pressed="${x === r}">${x.key}</button>`).join('')}</div>
+<h4 class="rep-title">${repEsc(r.title)}</h4>
+<table class="rep-table"><thead><tr><th>Ejercicio</th><th>Series</th><th>Último peso</th></tr></thead><tbody>${rows.map(x => `<tr><td><span class="rep-ex">${repEsc(x.name)}</span><small>${repEsc(x.rx)}</small></td><td class="rep-num">${x.label || '–'}</td><td><span class="rep-num">${repEsc(x.load) || '–'}</span>${x.reps ? `<small>${repEsc(x.reps)}</small>` : ''}${x.date ? `<small>${x.date}</small>` : ''}${x.diff ? `<small class="${x.diff > 0 ? 'rep-up' : 'rep-down'}">${delta(x.diff)}</small>` : ''}</td></tr>`).join('')}</tbody></table>
+<p class="rep-note">El cambio en kg compara tus dos últimos registros de cada ejercicio.</p>`;
+body.querySelectorAll('[data-key]').forEach(b => b.addEventListener('click', () => { repState.key = b.dataset.key; repCargas(body, plan); }));
+repState.text = [`${plan.name}: cargas`, r.title, '', ...rows.map(x => `${x.name}: ${x.label ? x.label + (x.label === '1' ? ' serie' : ' series') : 'sin series fijas'}, ${x.load ? 'último ' + [x.load, x.reps, x.date].filter(Boolean).join(', ') : 'sin registro'}${x.diff ? ` (${delta(x.diff)})` : ''}`)].join('\n');
+}
 
-lines.push(`🎯 METRICAS GENERALES DE RENDIMIENTO:`);
-lines.push(` • Ejercicios Totales en el Plan: 54 ejercicios`);
-lines.push(` • Ejercicios Completados: ${totalCompletedExercises} / 54 (${Math.round((totalCompletedExercises/54)*100)}% de avance)`);
-lines.push(` • Repeticiones Totales Levantadas: ${totalRepsDone} reps`);
-lines.push(` • Tonnage Estimado (Peso x Reps): ${totalWeightLiftedKg.toLocaleString('es-ES')} kg acumulados`);
-lines.push("");
-lines.push(`📈 COMPARATIVA DE VOLUMEN DE SERIES SEMANALES:`);
-lines.push(`-------------------------------------------------`);
-lines.push(` Grupo Muscular | Meta Semanal | Estado Activo`);
-lines.push(`-------------------------------------------------`);
-
-Object.keys(targetVolume).forEach(muscle => {
-const target = targetVolume[muscle];
-lines.push(` ${muscle.padEnd(16)} | ${target} series | En seguimiento`);
+// 2. Días trabajados: asistencia esperada y registrada en periodos de 30 días
+function repDias(body, plan) {
+const today = fxToday(), end = fxAdd(today, -30 * repState.back);
+const days = Array.from({ length: 30 }, (_, i) => fxAdd(end, i - 29)).map(d => {
+const trained = !!plan.sessions[d];
+return { d, trained, due: !!(plan.start && d >= plan.start && (d < today || trained) && plan.expected(d)), other: !trained && plan.otherDays.includes(d) };
 });
+const due = days.filter(x => x.due).length, got = days.filter(x => x.trained).length, other = days.filter(x => x.other).length;
+const pct = due ? Math.min(100, Math.round(got / due * 100)) : null;
+const W = Math.max(280, body.clientWidth - 6), L = 24, H = 170, step = (W - L) / 30, top = Math.max(due, got, 1);
+const y = (v) => H - 6 - v / top * (H - 24), x = (i) => L + step * (i + 0.5);
+let a = 0, b = 0;
+const pa = [], pb = [];
+days.forEach((k, i) => { a += k.due; b += k.trained; pa.push(`${x(i).toFixed(1)},${y(a).toFixed(1)}`); pb.push(`${x(i).toFixed(1)},${y(b).toFixed(1)}`); });
+const ticks = [...new Set([0, Math.round(top / 2), top])];
+const cls = (k) => k.trained ? 'fill="#39E7B3"' : k.other ? 'fill="#0e7490"' : k.due ? 'fill="none" stroke="#6b7280" stroke-width="1.5"' : 'fill="#1f2937"';
+const state = (k) => k.trained ? 'entrenado' : k.other ? 'entrenaste con ' + plan.otherName : k.due ? 'faltó registrar' : 'sin entrenamiento planeado';
+const log = days.filter(k => k.trained).reverse();
+const lastDay = Object.keys(plan.sessions).sort().pop();
+const range = `${fxFmt(days[0].d)} - ${fxFmt(end)}`;
+body.innerHTML = `<div class="rep-nav"><button type="button" data-go="1">← Antes</button><strong>${repState.back ? range : `Últimos 30 días<small class="rep-plan">${range}</small>`}</strong><button type="button" data-go="-1" ${repState.back ? '' : 'disabled'}>Después →</button></div>
+<div class="rep-head"><span class="rep-big">${pct === null ? got : pct + '%'}</span><p>${pct === null ? 'días registrados. En este periodo no había días planeados.' : `de asistencia: registraste <b>${got}</b> de <b>${due}</b> días esperados.`}</p></div>
+<svg viewBox="0 0 ${W} ${H + 48}" role="img" aria-label="Días acumulados: ${due} esperados y ${got} registrados">
+${ticks.map(t => `<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#374151"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join('')}
+<polyline points="${pa.join(' ')}" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 5"/>
+<polyline points="${pb.join(' ')}" fill="none" stroke="#39E7B3" stroke-width="3" stroke-linejoin="round"/>
+${days.map((k, i) => `<rect x="${(x(i) - step / 2 + 1.5).toFixed(1)}" y="${H + 6}" width="${(step - 3).toFixed(1)}" height="18" rx="2.5" ${cls(k)}><title>${fxFmt(k.d)}: ${state(k)}</title></rect>`).join('')}
+<text x="${L}" y="${H + 42}">${fxFmt(days[0].d)}</text><text x="${x(15)}" y="${H + 42}" text-anchor="middle">${fxFmt(days[15].d)}</text><text x="${W}" y="${H + 42}" text-anchor="end">${repState.back ? fxFmt(end) : 'Hoy'}</text></svg>
+<div class="rep-legend"><span><svg width="22" height="6" style="width:22px"><line x1="0" x2="22" y1="3" y2="3" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/></svg>Esperado</span><span><i class="rep-c-real"></i>Registrado</span><span><i class="rep-c-falta"></i>Faltó</span>${other ? `<span><i class="rep-c-otro"></i>${plan.otherName} (${other})</span>` : ''}</div>
+${!got && lastDay ? `<p class="rep-note">Tu último registro de este plan es del ${fxFmt(lastDay, { day: 'numeric', month: 'long' })}. <button type="button" class="rep-link" data-last>Ver ese periodo</button></p>` : ''}
+${log.length ? `<ul class="rep-log">${log.map(k => { const ids = plan.sessions[k.d]; return `<li><span>${fxFmt(k.d, { weekday: 'long', day: 'numeric', month: 'long' })}</span><span>${[...new Set(ids.map(i => i.split('-')[0]))].sort().join(', ')}: ${ids.length} ejercicio${ids.length === 1 ? '' : 's'}</span></li>`; }).join('')}</ul>` : ''}`;
+body.querySelectorAll('[data-go]').forEach(z => z.addEventListener('click', () => { repState.back = Math.max(0, repState.back + Number(z.dataset.go)); repDias(body, plan); }));
+body.querySelector('[data-last]')?.addEventListener('click', () => { repState.back = Math.floor((new Date(today) - new Date(lastDay)) / 864e5 / 30); repDias(body, plan); });
+repState.text = [`${plan.name}: días trabajados`, range, '', pct === null ? `Días registrados: ${got}` : `Asistencia: ${pct}% (${got} de ${due} días esperados)`, '', ...log.map(k => `${fxFmt(k.d, { weekday: 'long', day: 'numeric', month: 'long' })}: ${[...new Set(plan.sessions[k.d].map(i => i.split('-')[0]))].join(', ')}, ${plan.sessions[k.d].length} ejercicio${plan.sessions[k.d].length === 1 ? '' : 's'}`)].join('\n');
+}
 
-lines.push("-------------------------------------------------");
-lines.push("");
-lines.push("=================================================");
-reportTextArea.value = lines.join("\n");
+// 3. Volumen: series del plan y series hechas por semana
+function repVolumen(body, plan) {
+const now = fxMonday(fxToday()), all = Object.keys(plan.sessions).sort();
+if (!repState.week) repState.week = all.length ? fxMonday(all[all.length - 1]) : now;
+const m = repState.week, wk = Array.from({ length: 7 }, (_, i) => fxAdd(m, i));
+const rows = plan.groups.map(g => ({ name: g.name, plan: g.items.reduce((n, x) => n + x.series, 0), real: g.items.reduce((n, x) => { const d = wk.find(q => plan.sessions[q]?.includes(x.id)); return n + (d ? plan.done(x, d) : 0); }, 0) }));
+const max = Math.max(...rows.map(r => r.plan)), tp = rows.reduce((n, r) => n + r.plan, 0), tr = rows.reduce((n, r) => n + r.real, 0), pct = Math.round(tr / tp * 100);
+const range = `${fxFmt(m)} - ${fxFmt(wk[6])}`;
+body.innerHTML = `<div class="rep-nav"><button type="button" data-go="-7">← Antes</button><strong>${m === now ? 'Esta semana' : 'Semana'}<small class="rep-plan">${range}</small></strong><button type="button" data-go="7" ${m >= now ? 'disabled' : ''}>Después →</button></div>
+<div class="rep-head"><span class="rep-big">${pct}%</span><p>del volumen planeado: <b>${tr}</b> de <b>${tp}</b> series.</p></div>
+<div class="rep-legend"><span><i class="rep-c-plan"></i>Plan</span><span><i class="rep-c-real"></i>Real</span></div>
+<div class="rep-bars">${rows.map(r => `<div><h4>${repEsc(r.name)}<span><b>${r.real}</b> de ${r.plan}</span></h4><div class="rep-bar rep-c-plan" style="width:${r.plan / max * 100}%"></div><div class="rep-bar rep-c-real" style="width:${r.real / max * 100}%"></div></div>`).join('')}</div>
+<p class="rep-note">Son series. Si de un ejercicio solo registraste kg o marcaste la casilla, se cuentan todas las series que recomienda el plan.</p>`;
+body.querySelectorAll('[data-go]').forEach(z => z.addEventListener('click', () => { repState.week = fxAdd(m, Number(z.dataset.go)); repVolumen(body, plan); }));
+repState.text = [`${plan.name}: volumen plan vs real`, `Semana ${range}`, '', `Total: ${tr} de ${tp} series (${pct}%)`, ...rows.map(r => `${r.name}: ${r.real} de ${r.plan} series`)].join('\n');
 }
 
 // ================= FUERZA Y RESISTENCIA =================
@@ -1867,64 +1864,6 @@ if (key) openFuerza(key);
 });
 grid.appendChild(el);
 }
-}
-
-function generateFuerzaReport(type) {
-const area = document.getElementById('report-text-area');
-const desc = document.getElementById('report-description');
-if (!area) return;
-const bar = '=================================================';
-const titles = { cargas: 'CARGAS Y PROGRESO', dias: 'DÍAS ENTRENADOS', volumen: 'PLAN VS REAL POR SEMANA' };
-if (desc) desc.textContent = { cargas: 'Fuerza y Resistencia: primer registro, último registro y cambio de peso por ejercicio.', dias: 'Fuerza y Resistencia: bitácora por fecha con las cargas de cada día.', volumen: 'Fuerza y Resistencia: ejercicios hechos frente a los programados en las últimas 8 semanas.' }[type];
-const lines = [bar, ` FUERZA Y RESISTENCIA: ${titles[type]}`, bar, `Usuario: ${userId || 'MaxArechiga'}`, `Fecha: ${fxFmt(fxToday(), { day: 'numeric', month: 'long', year: 'numeric' })}`, ''];
-const days = fxTrained();
-if (!days.length) {
-lines.push('Aún no hay días registrados. Marca un ejercicio o guarda tus kg para empezar.');
-} else if (type === 'cargas') {
-Object.keys(fuerzaData).forEach(key => {
-lines.push('-------------------------------------------------', `${key} - ${fuerzaData[key].dia}: ${fuerzaData[key].title}`, '-------------------------------------------------');
-fxExercises(key).forEach(([ex, rx], i) => {
-if (/ min$/.test(rx)) return;
-const h = fxEntries(`${key}-${i}`);
-lines.push(` • ${ex} (${rx})`);
-if (!h.length) { lines.push('   Sin registro'); return; }
-const a = h[0], b = h[h.length - 1];
-if (h.length > 1) lines.push(`   Primero: ${fxLoad(a)} (${fxFmt(a.date)})`);
-lines.push(`   Último: ${fxLoad(b)} (${fxFmt(b.date)})`);
-if (h.length > 1 && a.weight && b.weight) {
-const diff = Math.round((b.weight - a.weight) * 100) / 100;
-lines.push(`   Cambio: ${diff > 0 ? '+' : ''}${diff} kg en ${h.length} registros`);
-}
-});
-lines.push('');
-});
-} else if (type === 'dias') {
-lines.push(`Total de días entrenados: ${days.length}`, '');
-days.slice().reverse().forEach(d => {
-lines.push(`${fxFmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} [${fxRoutines(d).join(', ')}]`);
-fuerzaState.sessions[d].forEach(id => {
-const [key, i] = id.split('-');
-const ex = fuerzaData[key] && fxExercises(key)[i];
-const h = fuerzaState.history[d]?.[id];
-if (ex) lines.push(` - ${ex[0]}${h && fxLoad(h) ? ': ' + (h.sets || fxLoad(h)) : ''}`);
-});
-lines.push('');
-});
-} else {
-const total = Object.keys(fuerzaData).reduce((n, k) => n + fxExercises(k).length, 0);
-const monday = fxMonday(fxToday());
-for (let w = 0; w < 8; w++) {
-const m = fxAdd(monday, -7 * w);
-if (fxAdd(m, 6) < days[0]) break;
-const wk = Array.from({ length: 7 }, (_, i) => fxAdd(m, i));
-const done = new Set(wk.flatMap(d => fuerzaState.sessions[d] || []));
-lines.push(`Semana ${fxFmt(m)} - ${fxFmt(wk[6])}${w === 0 ? ' (en curso)' : ''}`, ` Días: ${wk.filter(d => days.includes(d)).length} de 5 | Ejercicios: ${done.size} de ${total} (${Math.round(done.size / total * 100)}%)`);
-Object.keys(fuerzaData).forEach(k => lines.push(`   ${k} ${fuerzaData[k].dia}: ${[...done].filter(id => id.startsWith(k + '-')).length} de ${fxExercises(k).length}`));
-lines.push('');
-}
-}
-lines.push(bar);
-area.value = lines.join('\n');
 }
 
 function toggleFuerza(btn, open) {
