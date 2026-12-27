@@ -19,15 +19,6 @@ color: #e5e7eb; /* Light text default */
 
 /* --- ACCORDION STYLES --- */
 .accordion-button { background-color: #1f2937; }
-.accordion-button.active-day[aria-expanded="true"] {
-background-color: #7c3aed; /* violet-600 */
-color: white; 
-box-shadow: 0 4px 10px rgba(124, 58, 237, 0.4);
-}
-.accordion-button.rest-day[aria-expanded="true"] { 
-background-color: #4b5563; /* gray-600 */ 
-box-shadow: 0 4px 10px rgba(75, 85, 99, 0.4);
-}
 .accordion-button[aria-expanded="true"] .accordion-arrow { transform: rotate(180deg); }
 .accordion-arrow { transition: transform 0.2s ease-in-out; }
 .accordion-button.R { background-color: #374151; }
@@ -140,10 +131,10 @@ border: 1px solid #39E7B3;
 .F2 { background-color: #047857; color: white; }
 .F3 { background-color: #0f766e; color: white; }
 .F4 { background-color: #155e75; color: white; }
-.F5 { background-color: #5b21b6; color: white; }
+.F5 { background-color: #1e4d8c; color: white; }
 .fx-block { border: 1px solid #374151; border-radius: 12px; margin-bottom: 12px; overflow: hidden; background-color: #111827; }
 .fx-missed { opacity: 0.4; }
-.fx-selected { outline: 3px solid #39E7B3; outline-offset: 1px; }
+.fx-selected { outline: 3px solid var(--sel-claro); outline-offset: 1px; opacity: 1; z-index: 4; }
 .fx-block .exercise-item-container { padding: 12px 16px; }
 .fx-block-head { display: flex; justify-content: space-between; padding: 8px 16px; background-color: #1f2937; color: #39E7B3; font-weight: 700; font-size: 0.8rem; }
 
@@ -152,7 +143,7 @@ border: 1px solid #39E7B3;
 .rep-body { flex: 1; min-height: 0; overflow-y: auto; margin-bottom: 1rem; padding-right: 4px; color: #e5e7eb; outline-offset: 4px; }
 .rep-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; }
 .rep-pills button { flex: 1 0 auto; min-width: 46px; padding: 0.5rem 0.75rem; border-radius: 999px; background-color: #1f2937; color: #d1d5db; font-size: 0.85rem; font-weight: 700; }
-.rep-pills button[aria-pressed="true"] { background-color: #39E7B3; color: #111827; }
+.rep-pills button[aria-pressed="true"] { background-color: var(--sel); color: #ffffff; }
 .rep-title { font-size: 1.05rem; font-weight: 700; color: #ffffff; margin: 4px 0 8px; }
 .rep-table { width: 100%; border-collapse: collapse; }
 .rep-table th { position: sticky; top: 0; background-color: #111827; padding: 6px 8px; text-align: right; font-size: 0.78rem; font-weight: 600; color: #9ca3af; border-bottom: 1px solid #374151; }
@@ -232,22 +223,29 @@ border: 1px solid #39E7B3;
 .rail details[open] > button { animation: fx-reveal 0.24s ease-out; }
 }
 
+/* --- MORADO = SELECCIONADO: rutina abierta, día elegido, músculo señalado --- */
+:root { --sel: #7c3aed; --sel-claro: #a78bfa; }
+.accordion-button { transition: background-color 0.25s ease-out; }
+.accordion-button[aria-expanded="true"] { background-color: var(--sel); color: #ffffff; }
+.accordion-button[aria-expanded="true"] + div { box-shadow: inset 0 0 0 2px var(--sel); border-radius: 0 0 12px 12px; }
+.day-option-btn.is-selected { box-shadow: 0 0 0 3px var(--sel-claro); transform: scale(1.02); }
+
 /* --- RADIAL DE VIDEOS --- */
 .muscle-hex { display: block; width: 100%; max-width: 540px; margin: 0 auto; overflow: visible; }
 .muscle-hex a { cursor: pointer; outline: none; }
-.hex-base { fill: var(--c); fill-opacity: 0.14; }
-.hex-fill { fill: var(--c); fill-opacity: 0.62; }
+.hex-base { fill: var(--c); fill-opacity: 0.3; }
+.hex-fill { fill: var(--c); }
 .hex-rings line { stroke: #ffffff; stroke-opacity: 0.4; stroke-width: 1.2; stroke-dasharray: 4 5; }
 .hex-edge { fill: none; stroke: #1f2937; stroke-width: 6; stroke-linejoin: round; }
 .muscle-hex text { text-anchor: middle; fill: #ffffff; paint-order: stroke; stroke: #111827; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
 .hex-name { font-size: 25px; font-weight: 800; }
 .hex-num { font-size: 17px; font-weight: 600; }
-.muscle-hex a:hover .hex-base, .muscle-hex a:focus-visible .hex-base { fill-opacity: 0.34; }
-.muscle-hex a:hover .hex-fill, .muscle-hex a:focus-visible .hex-fill { fill-opacity: 0.85; }
+.muscle-hex a:hover .hex-base, .muscle-hex a:focus-visible .hex-base, .muscle-hex a:active .hex-base { fill: var(--sel); fill-opacity: 0.45; }
+.muscle-hex a:hover .hex-fill, .muscle-hex a:focus-visible .hex-fill, .muscle-hex a:active .hex-fill { fill: var(--sel); }
 .muscle-hex a:focus-visible .hex-edge { stroke: #ffffff; stroke-width: 3; }
 @media (prefers-reduced-motion: no-preference) {
 .muscle-hex a { transition: transform 0.2s ease-out; }
-.muscle-hex polygon { transition: fill-opacity 0.2s ease-out; }
+.muscle-hex polygon { transition: fill 0.2s ease-out, fill-opacity 0.2s ease-out; }
 .muscle-hex a:hover, .muscle-hex a:focus-visible, .muscle-hex a:active { transform: translate(var(--dx), var(--dy)); }
 }
 
@@ -329,12 +327,12 @@ border: 1px solid #39E7B3;
 <!-- Radial de videos: el relleno de cada sector son sus series por semana (mismos datos que la gráfica de volumen) -->
 <div class="md:col-span-2 rounded-2xl p-4 md:p-8 bg-card-alt shadow-xl">
 <svg class="muscle-hex" viewBox="0 0 540 480" role="group" aria-label="Videos de apoyo por músculo">
-<a href="https://youtu.be/9cQKrDmBrHE?si=xjr3TIsRi6VaiOgE" target="_blank" rel="noopener" aria-label="Ver video de Pierna, 31 series por semana" style="--c:#06b6d4;--dx:0.0px;--dy:-9.0px"><polygon class="hex-base" points="270.0,240.0 142.0,18.3 398.0,18.3"/><polygon class="hex-fill" points="270.0,240.0 142.0,18.3 398.0,18.3"/><g class="hex-rings"><line x1="238.0" y1="184.6" x2="302.0" y2="184.6"/><line x1="206.0" y1="129.1" x2="334.0" y2="129.1"/><line x1="174.0" y1="73.7" x2="366.0" y2="73.7"/></g><polygon class="hex-edge" points="270.0,240.0 142.0,18.3 398.0,18.3"/><text class="hex-name" x="270.0" y="93.5">PIERNA</text><text class="hex-num" x="270.0" y="115.5">31 series</text></a>
-<a href="https://youtu.be/zEf4pKoKc70?si=7PSjU27sLdxsqrlr" target="_blank" rel="noopener" aria-label="Ver video de Hombro, 18 series por semana" style="--c:#06b6d4;--dx:7.8px;--dy:-4.5px"><polygon class="hex-base" points="270.0,240.0 398.0,18.3 526.0,240.0"/><polygon class="hex-fill" points="270.0,240.0 344.3,111.3 418.6,240.0"/><g class="hex-rings"><line x1="302.0" y1="184.6" x2="334.0" y2="240.0"/><line x1="334.0" y1="129.1" x2="398.0" y2="240.0"/><line x1="366.0" y1="73.7" x2="462.0" y2="240.0"/></g><polygon class="hex-edge" points="270.0,240.0 398.0,18.3 526.0,240.0"/><text class="hex-name" x="398.6" y="167.7">HOMBRO</text><text class="hex-num" x="398.6" y="189.7">18 series</text></a>
-<a href="https://youtu.be/dOIy_izhvjc?si=04ZRFlTuNdv_0RAb" target="_blank" rel="noopener" aria-label="Ver video de Espalda, 22 series por semana" style="--c:#8b5cf6;--dx:7.8px;--dy:4.5px"><polygon class="hex-base" points="270.0,240.0 526.0,240.0 398.0,461.7"/><polygon class="hex-fill" points="270.0,240.0 451.7,240.0 360.8,397.3"/><g class="hex-rings"><line x1="334.0" y1="240.0" x2="302.0" y2="295.4"/><line x1="398.0" y1="240.0" x2="334.0" y2="350.9"/><line x1="462.0" y1="240.0" x2="366.0" y2="406.3"/></g><polygon class="hex-edge" points="270.0,240.0 526.0,240.0 398.0,461.7"/><text class="hex-name" x="398.6" y="316.3">ESPALDA</text><text class="hex-num" x="398.6" y="338.3">22 series</text></a>
-<a href="https://youtu.be/QO1qtm6ftOc?si=GzSDxsXYhRDbKlk5" target="_blank" rel="noopener" aria-label="Ver video de Bíceps, 18 series por semana" style="--c:#8b5cf6;--dx:0.0px;--dy:9.0px"><polygon class="hex-base" points="270.0,240.0 398.0,461.7 142.0,461.7"/><polygon class="hex-fill" points="270.0,240.0 344.3,368.7 195.7,368.7"/><g class="hex-rings"><line x1="302.0" y1="295.4" x2="238.0" y2="295.4"/><line x1="334.0" y1="350.9" x2="206.0" y2="350.9"/><line x1="366.0" y1="406.3" x2="174.0" y2="406.3"/></g><polygon class="hex-edge" points="270.0,240.0 398.0,461.7 142.0,461.7"/><text class="hex-name" x="270.0" y="390.5">BÍCEPS</text><text class="hex-num" x="270.0" y="412.5">18 series</text></a>
-<a href="https://www.youtube.com/watch?v=CNusBc4kElM" target="_blank" rel="noopener" aria-label="Ver video de Pecho, 21 series por semana" style="--c:#84cc16;--dx:-7.8px;--dy:4.5px"><polygon class="hex-base" points="270.0,240.0 142.0,461.7 14.0,240.0"/><polygon class="hex-fill" points="270.0,240.0 183.3,390.2 96.6,240.0"/><g class="hex-rings"><line x1="238.0" y1="295.4" x2="206.0" y2="240.0"/><line x1="206.0" y1="350.9" x2="142.0" y2="240.0"/><line x1="174.0" y1="406.3" x2="78.0" y2="240.0"/></g><polygon class="hex-edge" points="270.0,240.0 142.0,461.7 14.0,240.0"/><text class="hex-name" x="141.4" y="316.3">PECHO</text><text class="hex-num" x="141.4" y="338.3">21 series</text></a>
-<a href="https://youtu.be/8Nkfuhxsl-0?si=lCc2G_S9aiY4XUD" target="_blank" rel="noopener" aria-label="Ver video de Tríceps, 20 series por semana" style="--c:#84cc16;--dx:-7.8px;--dy:-4.5px"><polygon class="hex-base" points="270.0,240.0 14.0,240.0 142.0,18.3"/><polygon class="hex-fill" points="270.0,240.0 104.8,240.0 187.4,97.0"/><g class="hex-rings"><line x1="206.0" y1="240.0" x2="238.0" y2="184.6"/><line x1="142.0" y1="240.0" x2="206.0" y2="129.1"/><line x1="78.0" y1="240.0" x2="174.0" y2="73.7"/></g><polygon class="hex-edge" points="270.0,240.0 14.0,240.0 142.0,18.3"/><text class="hex-name" x="141.4" y="167.7">TRÍCEPS</text><text class="hex-num" x="141.4" y="189.7">20 series</text></a>
+<a href="https://youtu.be/9cQKrDmBrHE?si=xjr3TIsRi6VaiOgE" target="_blank" rel="noopener" aria-label="Ver video de Pierna, 31 series por semana" style="--c:#0d9488;--dx:0.0px;--dy:-9.0px"><polygon class="hex-base" points="270.0,240.0 142.0,18.3 398.0,18.3"/><polygon class="hex-fill" points="270.0,240.0 142.0,18.3 398.0,18.3"/><g class="hex-rings"><line x1="238.0" y1="184.6" x2="302.0" y2="184.6"/><line x1="206.0" y1="129.1" x2="334.0" y2="129.1"/><line x1="174.0" y1="73.7" x2="366.0" y2="73.7"/></g><polygon class="hex-edge" points="270.0,240.0 142.0,18.3 398.0,18.3"/><text class="hex-name" x="270.0" y="93.5">PIERNA</text><text class="hex-num" x="270.0" y="115.5">31 series</text></a>
+<a href="https://youtu.be/zEf4pKoKc70?si=7PSjU27sLdxsqrlr" target="_blank" rel="noopener" aria-label="Ver video de Hombro, 18 series por semana" style="--c:#0d9488;--dx:7.8px;--dy:-4.5px"><polygon class="hex-base" points="270.0,240.0 398.0,18.3 526.0,240.0"/><polygon class="hex-fill" points="270.0,240.0 344.3,111.3 418.6,240.0"/><g class="hex-rings"><line x1="302.0" y1="184.6" x2="334.0" y2="240.0"/><line x1="334.0" y1="129.1" x2="398.0" y2="240.0"/><line x1="366.0" y1="73.7" x2="462.0" y2="240.0"/></g><polygon class="hex-edge" points="270.0,240.0 398.0,18.3 526.0,240.0"/><text class="hex-name" x="398.6" y="167.7">HOMBRO</text><text class="hex-num" x="398.6" y="189.7">18 series</text></a>
+<a href="https://youtu.be/dOIy_izhvjc?si=04ZRFlTuNdv_0RAb" target="_blank" rel="noopener" aria-label="Ver video de Espalda, 22 series por semana" style="--c:#059669;--dx:7.8px;--dy:4.5px"><polygon class="hex-base" points="270.0,240.0 526.0,240.0 398.0,461.7"/><polygon class="hex-fill" points="270.0,240.0 451.7,240.0 360.8,397.3"/><g class="hex-rings"><line x1="334.0" y1="240.0" x2="302.0" y2="295.4"/><line x1="398.0" y1="240.0" x2="334.0" y2="350.9"/><line x1="462.0" y1="240.0" x2="366.0" y2="406.3"/></g><polygon class="hex-edge" points="270.0,240.0 526.0,240.0 398.0,461.7"/><text class="hex-name" x="398.6" y="316.3">ESPALDA</text><text class="hex-num" x="398.6" y="338.3">22 series</text></a>
+<a href="https://youtu.be/QO1qtm6ftOc?si=GzSDxsXYhRDbKlk5" target="_blank" rel="noopener" aria-label="Ver video de Bíceps, 18 series por semana" style="--c:#059669;--dx:0.0px;--dy:9.0px"><polygon class="hex-base" points="270.0,240.0 398.0,461.7 142.0,461.7"/><polygon class="hex-fill" points="270.0,240.0 344.3,368.7 195.7,368.7"/><g class="hex-rings"><line x1="302.0" y1="295.4" x2="238.0" y2="295.4"/><line x1="334.0" y1="350.9" x2="206.0" y2="350.9"/><line x1="366.0" y1="406.3" x2="174.0" y2="406.3"/></g><polygon class="hex-edge" points="270.0,240.0 398.0,461.7 142.0,461.7"/><text class="hex-name" x="270.0" y="390.5">BÍCEPS</text><text class="hex-num" x="270.0" y="412.5">18 series</text></a>
+<a href="https://www.youtube.com/watch?v=CNusBc4kElM" target="_blank" rel="noopener" aria-label="Ver video de Pecho, 21 series por semana" style="--c:#166534;--dx:-7.8px;--dy:4.5px"><polygon class="hex-base" points="270.0,240.0 142.0,461.7 14.0,240.0"/><polygon class="hex-fill" points="270.0,240.0 183.3,390.2 96.6,240.0"/><g class="hex-rings"><line x1="238.0" y1="295.4" x2="206.0" y2="240.0"/><line x1="206.0" y1="350.9" x2="142.0" y2="240.0"/><line x1="174.0" y1="406.3" x2="78.0" y2="240.0"/></g><polygon class="hex-edge" points="270.0,240.0 142.0,461.7 14.0,240.0"/><text class="hex-name" x="141.4" y="316.3">PECHO</text><text class="hex-num" x="141.4" y="338.3">21 series</text></a>
+<a href="https://youtu.be/8Nkfuhxsl-0?si=lCc2G_S9aiY4XUD" target="_blank" rel="noopener" aria-label="Ver video de Tríceps, 20 series por semana" style="--c:#166534;--dx:-7.8px;--dy:-4.5px"><polygon class="hex-base" points="270.0,240.0 14.0,240.0 142.0,18.3"/><polygon class="hex-fill" points="270.0,240.0 104.8,240.0 187.4,97.0"/><g class="hex-rings"><line x1="206.0" y1="240.0" x2="238.0" y2="184.6"/><line x1="142.0" y1="240.0" x2="206.0" y2="129.1"/><line x1="78.0" y1="240.0" x2="174.0" y2="73.7"/></g><polygon class="hex-edge" points="270.0,240.0 14.0,240.0 142.0,18.3"/><text class="hex-name" x="141.4" y="167.7">TRÍCEPS</text><text class="hex-num" x="141.4" y="189.7">20 series</text></a>
 </svg>
 <p class="text-sm text-gray-400 text-center mt-4">Toca un músculo para ver su video. Entre más lleno el sector, más series por semana.</p>
 </div>
@@ -393,9 +391,9 @@ border: 1px solid #39E7B3;
 <p class="text-6xl font-bold text-cyan-500">2x</p>
 <p class="text-2xl text-cyan-500 font-semibold">Frecuencia Semanal</p>
 </div>
-<div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-violet-500">
-<p class="text-6xl font-bold text-violet-500">1</p>
-<p class="text-2xl text-violet-500 font-semibold">Día de Descanso</p>
+<div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-gray-500">
+<p class="text-6xl font-bold text-gray-400">1</p>
+<p class="text-2xl text-gray-400 font-semibold">Día de Descanso</p>
 </div>
 </div>
 <div class="max-w-xl mx-auto">
@@ -470,9 +468,9 @@ Hoy/Mes
 <p class="text-6xl font-bold text-cyan-500">80%</p>
 <p class="text-2xl text-cyan-500 font-semibold">De tu Capacidad, RIR 2</p>
 </div>
-<div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-violet-500">
-<p class="text-6xl font-bold text-violet-500">2</p>
-<p class="text-2xl text-violet-500 font-semibold">Días de Descanso</p>
+<div class="bg-card rounded-lg shadow-md p-6 border-b-4 border-gray-500">
+<p class="text-6xl font-bold text-gray-400">2</p>
+<p class="text-2xl text-gray-400 font-semibold">Días de Descanso</p>
 </div>
 </div>
 <p class="text-sm text-gray-400 text-center mt-4">RIR 2: termina cada serie cuando sientas que aún podrías hacer 2 repeticiones más.</p>
@@ -1192,9 +1190,9 @@ if (titleEl) titleEl.textContent = `Seleccionar Rutina para el Día ${dayNum}`;
 
 document.querySelectorAll('.day-option-btn').forEach(btn => {
 if (btn.dataset.key === currentRoutineKey) {
-btn.classList.add('ring-2', 'ring-emerald-400', 'scale-[1.02]');
+btn.classList.add('is-selected');
 } else {
-btn.classList.remove('ring-2', 'ring-emerald-400', 'scale-[1.02]');
+btn.classList.remove('is-selected');
 }
 });
 
