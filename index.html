@@ -196,12 +196,14 @@ border: 1px solid #39E7B3;
 .top-auth.is-in .auth-out { display: block; }
 .auth-dot { position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background-color: #facc15; box-shadow: 0 0 0 2px #111827; }
 .top-auth.is-in .auth-dot { background-color: #34d399; }
-.top-auth:focus-visible, .rail button:focus-visible, .rail summary:focus-visible { outline: 2px solid #a5f3fc; outline-offset: -2px; }
+.top-auth:focus-visible, .rail button:focus-visible, .rail a:focus-visible, .rail summary:focus-visible { outline: 2px solid #a5f3fc; outline-offset: -2px; }
 
 /* --- CINTILLA LATERAL --- */
-.rail { max-height: 148px; position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 44; display: flex; align-items: stretch; border-radius: 12px 0 0 12px; overflow: hidden; background-color: rgba(17, 24, 39, 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
-.rail-handle { width: 30px; min-height: 148px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #39E7B3; font-size: 0.72rem; font-weight: 800; }
-.rail-handle:hover, .rail.is-open .rail-handle { background-color: #39E7B3; color: #111827; }
+.rail { max-height: 252px; position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 44; display: flex; align-items: stretch; border-radius: 12px 0 0 12px; overflow: hidden; background-color: rgba(17, 24, 39, 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+.rail-handles { display: flex; flex-direction: column; }
+.rail-handle + .rail-handle { border-top: 1px solid #374151; }
+.rail-handle { flex: 1 1 auto; width: 30px; min-height: 126px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #39E7B3; font-size: 0.72rem; font-weight: 800; }
+.rail-handle:hover, .rail-handle[aria-expanded="true"] { background-color: #39E7B3; color: #111827; }
 .rail-handle span { writing-mode: vertical-rl; transform: rotate(180deg); }
 .rail-handle svg { width: 17px; height: 17px; }
 .rail.is-open { max-height: 440px; }
@@ -213,14 +215,18 @@ border: 1px solid #39E7B3;
 .rail summary svg { width: 18px; height: 18px; color: #9ca3af; }
 .rail details[open] summary svg { transform: rotate(180deg); }
 .rail details + details { border-top: 1px solid #374151; }
-.rail details button { display: block; width: 100%; padding: 0.65rem 0.6rem; margin-bottom: 4px; border-radius: 8px; background-color: #1f2937; color: #e5e7eb; font-size: 0.85rem; font-weight: 600; text-align: left; }
-.rail details button:hover { background-color: #374151; }
+.rail details button, .rail details a { display: block; width: 100%; padding: 0.65rem 0.6rem; margin-bottom: 4px; border-radius: 8px; background-color: #1f2937; color: #e5e7eb; font-size: 0.85rem; font-weight: 600; text-align: left; }
+.rail details button:hover, .rail details a:hover { background-color: #374151; }
+.rail-row { display: flex; gap: 4px; }
+.rail-row a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail details .rail-row button { flex: none; width: 40px; padding: 0; display: grid; place-items: center; color: #39E7B3; }
+.rail-row svg { width: 16px; height: 16px; }
 .rail details p { padding: 0 0.6rem 0.6rem; color: #9ca3af; font-size: 0.78rem; line-height: 1.5; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) {
 .rail { transition: max-height 0.3s cubic-bezier(0.2, 0.85, 0.25, 1); }
 .rail-panel { transition: width 0.3s cubic-bezier(0.2, 0.85, 0.25, 1), visibility 0.3s; }
 .rail summary svg { transition: transform 0.2s; }
-.rail details[open] > button { animation: fx-reveal 0.24s ease-out; }
+.rail details[open] > button, .rail details[open] > a, .rail details[open] > .rail-row { animation: fx-reveal 0.24s ease-out; }
 }
 
 /* --- MORADO = SELECCIONADO: rutina abierta, día elegido, músculo señalado --- */
@@ -288,10 +294,19 @@ border: 1px solid #39E7B3;
 </header>
 
 <!-- CINTILLA LATERAL: reportes y datos -->
-<aside class="rail" id="rail" aria-label="Reportes y datos">
-<button type="button" class="rail-handle" id="rail-handle" aria-expanded="false" aria-controls="rail-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg><span>REPORTES</span></button>
+<aside class="rail" id="rail" aria-label="Música, reportes y datos">
+<div class="rail-handles">
+<button type="button" class="rail-handle" data-section="rail-music" aria-expanded="false" aria-controls="rail-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg><span>MÚSICA</span></button>
+<button type="button" class="rail-handle" id="rail-handle" data-section="rail-reports" aria-expanded="false" aria-controls="rail-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg><span>REPORTES</span></button>
+</div>
 <div class="rail-panel" id="rail-panel" inert><div class="rail-inner">
-<details name="rail" open>
+<details name="rail" id="rail-music">
+<summary>Música<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+<a href="https://open.spotify.com/playlist/4eGVx0yikldqhmowZqioHI?si=e7d2fcf94db54a9d" target="_blank" rel="noopener">Meme trainning</a>
+<a href="https://open.spotify.com/playlist/0AHnqlDH4VhAZO7UayBnTG?si=ce26d4b735e8493d" target="_blank" rel="noopener">GIMMAX</a>
+<div class="rail-row"><a class="my-playlist" href="#" target="_blank" rel="noopener"><span class="my-playlist-name">Mi Playlist</span></a><button type="button" class="edit-playlist" aria-label="Editar mi playlist" title="Editar mi playlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg></button></div>
+</details>
+<details name="rail" id="rail-reports" open>
 <summary>Reportes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
 <button type="button" id="export-report-btn" data-report="cargas">Cargas</button>
 <button type="button" data-report="dias">Días trabajados</button>
@@ -363,14 +378,14 @@ border: 1px solid #39E7B3;
 
     <!-- Playlist #3 Personalizada -->
     <div class="flex items-center justify-between p-4 rounded-xl bg-card transition duration-200 hover:bg-gray-700 hover:shadow-lg border-l-4 border-emerald-400">
-      <a id="custom-playlist-link" href="#" target="_blank" class="flex items-center space-x-3 overflow-hidden flex-1">
+      <a id="custom-playlist-link" href="#" target="_blank" class="my-playlist flex items-center space-x-3 overflow-hidden flex-1">
         <svg class="w-8 h-8 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 9l12-2M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
         <div class="truncate">
-          <p id="custom-playlist-title" class="font-semibold text-base text-white truncate">Mi Playlist</p>
+          <p id="custom-playlist-title" class="my-playlist-name font-semibold text-base text-white truncate">Mi Playlist</p>
           <p class="text-gray-400 text-xs">Playlist #3 (Personal)</p>
         </div>
       </a>
-      <button id="edit-playlist-btn" class="ml-2 px-2.5 py-1 bg-gray-800 hover:bg-gray-600 text-emerald-300 text-xs rounded border border-emerald-500/30 transition">
+      <button id="edit-playlist-btn" class="edit-playlist ml-2 px-2.5 py-1 bg-gray-800 hover:bg-gray-600 text-emerald-300 text-xs rounded border border-emerald-500/30 transition">
         ✏️
       </button>
     </div>
@@ -852,10 +867,7 @@ calendarSelections = localData.calendar || {};
 
 // Cargar playlist personalizada si existe
 const customPlaylist = localData.customPlaylist || { name: 'Mi Playlist', url: '#' };
-const titleEl = document.getElementById('custom-playlist-title');
-const linkEl = document.getElementById('custom-playlist-link');
-if (titleEl) titleEl.textContent = customPlaylist.name;
-if (linkEl) linkEl.href = customPlaylist.url;
+showPlaylist(customPlaylist);
 
 updateUIState();
 } catch(e) {}
@@ -875,12 +887,7 @@ completedExerciseIds = new Set(data.completed || []);
 exerciseLogs = data.logs || {};
 calendarSelections = data.calendar || {};
 
-if (data.customPlaylist) {
-const titleEl = document.getElementById('custom-playlist-title');
-const linkEl = document.getElementById('custom-playlist-link');
-if (titleEl) titleEl.textContent = data.customPlaylist.name;
-if (linkEl) linkEl.href = data.customPlaylist.url;
-}
+if (data.customPlaylist) showPlaylist(data.customPlaylist);
 
 localStorage.setItem(`mam_exercise_data_${userId}`, JSON.stringify(data));
 updateUIState();
@@ -2211,17 +2218,36 @@ if (document.fonts) document.fonts.ready.then(measure);
 measure();
 }
 
+function showPlaylist({ name, url }) {
+document.querySelectorAll('.my-playlist-name').forEach(el => { el.textContent = name; });
+document.querySelectorAll('.my-playlist').forEach(el => { el.href = url; });
+}
+
 function setupRail() {
-const rail = document.getElementById('rail'), handle = document.getElementById('rail-handle'), panel = document.getElementById('rail-panel');
+const rail = document.getElementById('rail'), panel = document.getElementById('rail-panel');
+const handles = Array.from(rail.querySelectorAll('.rail-handle'));
+const isOpen = () => rail.classList.contains('is-open');
+const section = (h) => document.getElementById(h.dataset.section);
+const paint = () => handles.forEach(h => h.setAttribute('aria-expanded', String(isOpen() && section(h).open)));
 const set = (open) => {
 rail.classList.toggle('is-open', open);
-handle.setAttribute('aria-expanded', String(open));
 panel.inert = !open;
+paint();
 };
-handle.addEventListener('click', () => set(!rail.classList.contains('is-open')));
-panel.addEventListener('click', (e) => { if (e.target.closest('button')) setTimeout(() => set(false), 0); });
+handles.forEach(h => h.addEventListener('click', () => {
+if (isOpen() && section(h).open) { set(false); return; }
+panel.querySelectorAll('details').forEach(d => { d.open = d === section(h); });
+set(true);
+}));
+panel.querySelectorAll('details').forEach(d => d.addEventListener('toggle', paint));
+panel.addEventListener('click', (e) => { if (e.target.closest('button, a')) setTimeout(() => set(false), 0); });
 document.addEventListener('click', (e) => { if (!rail.contains(e.target)) set(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rail.classList.contains('is-open')) { set(false); handle.focus(); } });
+document.addEventListener('keydown', (e) => {
+if (e.key !== 'Escape' || !isOpen()) return;
+const back = handles.find(h => section(h).open) || handles[0];
+set(false);
+back.focus();
+});
 }
 
 function setupPlanTabs() {
@@ -2296,22 +2322,22 @@ setupAuthModals();
 setupSyncAndReportModals();
 
 // LÓGICA DE PLAYLIST PERSONALIZADA
-const editPlaylistBtn = document.getElementById('edit-playlist-btn');
 const playlistModal = document.getElementById('playlist-modal');
 const cancelPlaylistBtn = document.getElementById('cancel-playlist-btn');
 const savePlaylistBtn = document.getElementById('save-playlist-btn');
 const nameInput = document.getElementById('playlist-name-input');
 const urlInput = document.getElementById('playlist-url-input');
 
-if (editPlaylistBtn) {
-  editPlaylistBtn.addEventListener('click', () => {
+const editPlaylist = () => {
     const currentTitle = document.getElementById('custom-playlist-title')?.textContent;
-    const currentLink = document.getElementById('custom-playlist-link')?.href;
+    const currentLink = document.getElementById('custom-playlist-link')?.getAttribute('href');
     if (nameInput) nameInput.value = (currentTitle !== 'Mi Playlist') ? currentTitle : '';
     if (urlInput) urlInput.value = (currentLink !== '#') ? currentLink : '';
     if (playlistModal) playlistModal.classList.remove('hidden');
-  });
-}
+};
+document.querySelectorAll('.edit-playlist').forEach(b => b.addEventListener('click', editPlaylist));
+// Sin enlace guardado, tocar "Mi Playlist" abre el formulario para agregarlo
+document.querySelectorAll('.my-playlist').forEach(l => l.addEventListener('click', (e) => { if (l.getAttribute('href') === '#') { e.preventDefault(); editPlaylist(); } }));
 
 if (cancelPlaylistBtn) {
   cancelPlaylistBtn.addEventListener('click', () => {
@@ -2324,10 +2350,7 @@ if (savePlaylistBtn) {
     const name = nameInput?.value.trim() || 'Mi Playlist';
     const url = urlInput?.value.trim() || '#';
 
-    const titleEl = document.getElementById('custom-playlist-title');
-    const linkEl = document.getElementById('custom-playlist-link');
-    if (titleEl) titleEl.textContent = name;
-    if (linkEl) linkEl.href = url;
+    showPlaylist({ name, url });
 
     // Guardar en la nube y local
     const localData = JSON.parse(localStorage.getItem(`mam_exercise_data_${userId}`) || '{}');
